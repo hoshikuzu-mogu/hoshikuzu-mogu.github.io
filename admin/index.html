@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261217160157">
+<meta name="build" content="20261217160739">
 <meta name="theme-color" content="#D6E4F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -162,6 +162,9 @@
   .illus button[aria-pressed="true"]{border:3px solid var(--mizu)}
   .swatch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .swatch button{min-height:0;padding:6px 0 4px;border-radius:12px;font-size:10px;background:rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;gap:3px;letter-spacing:0}
+  .swatch button[hidden]{display:none}
+  .seg--grp{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+  .seg--grp button{padding:0 10px;font-size:12px}
   .swatch button i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #fff,0 0 0 1px var(--line)}
   .swatch button[aria-pressed="true"]{background:#fff;border-color:var(--mizu);box-shadow:0 0 0 2px var(--mizu)}
   .rng{margin-top:12px}
@@ -329,6 +332,7 @@
         <summary><span class="acc__i" aria-hidden="true">🎨</span><span class="acc__t">色・背景のもよう<small class="acc__v" id="accV_color"></small></span></summary>
         <div class="acc__b">
           <label>色</label>
+          <div class="seg seg--grp" id="wallColorGrp"></div>
           <div class="swatch" id="wallColor"></div>
           <div class="acc__sep"></div>
           <label>背景のもよう</label>
@@ -877,21 +881,40 @@
     function saveSt(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
     // 色：[上, 中, 下, 文字, もよう, かざり1, かざり2]
     var THEME={
-      mizu:{n:'みずいろ',c:['#E8F1FA','#D6E4F1','#C7D9EC','#33599B','rgba(255,255,255,.75)','#FFFFFF','#F5C6DA']},
-      pink:{n:'ベビーピンク',c:['#FFF3F8','#FCE3EE','#F5C6DA','#B4437A','rgba(255,255,255,.75)','#FFFFFF','#9FC3EE']},
-      lav:{n:'ラベンダー',c:['#F7F4FE','#EAE5FB','#CFC6F2','#5B4BA8','rgba(255,255,255,.7)','#FFFFFF','#F5C6DA']},
-      milk:{n:'ミルク',c:['#FFFFFF','#F7FAFE','#E8F1FA','#4E7FCF','rgba(157,184,221,.35)','#CFE0F5','#F5C6DA']},
-      mint:{n:'ミント',c:['#F1FBF8','#DDF3EC','#C3E9DC','#2F7A64','rgba(255,255,255,.7)','#FFFFFF','#F5C6DA']},
-      yume:{n:'ゆめかわ',c:['#FCE3EE','#EAE5FB','#D6E4F1','#5B4BA8','rgba(255,255,255,.7)','#FFFFFF','#FFE08A']},
-      night:{n:'夜空',c:['#1B2152','#2B3170','#3E3F8C','#F5F2FF','rgba(255,255,255,.28)','#FFE08A','#F5C6DA'],g:'120,100,200'},
-      sora:{n:'あおぞら',c:['#9CC8F0','#BBDAF5','#E1EEFA','#2D4F8F','rgba(255,255,255,.6)','#FFFFFF','#FFE08A']},
-      ice:{n:'こおり',c:['#F4FBFF','#DCF0FA','#BFE3F5','#1F5A85','rgba(255,255,255,.75)','#FFFFFF','#A8D8F0'],g:'150,205,240'},
-      teal:{n:'ティール',c:['#E6F6F6','#C5E8E8','#9ED6D8','#1D6A70','rgba(255,255,255,.7)','#FFFFFF','#BFE9F0'],g:'130,205,210'},
-      bviolet:{n:'あおむらさき',c:['#ECEBFB','#D3D2F4','#B3B4EA','#3B3F9E','rgba(255,255,255,.7)','#FFFFFF','#BFD6F5'],g:'150,160,235'},
-      silver:{n:'シルバー',c:['#F5F7FA','#E3E8EE','#CBD3DD','#4A5668','rgba(255,255,255,.75)','#FFFFFF','#B9D4F0'],g:'175,195,225'},
-      navy:{n:'ネイビー',c:['#101C3D','#1B2D5C','#2B4585','#EAF2FF','rgba(255,255,255,.25)','#BFE0FF','#C9C2F5'],g:'80,130,230'}
+      mizu:{n:'みずいろ',c:['#E8F1FA','#D6E4F1','#C7D9EC','#33599B','rgba(255,255,255,.75)','#FFFFFF','#F5C6DA'],grp:'blue'},
+      pink:{n:'ベビーピンク',c:['#FFF3F8','#FCE3EE','#F5C6DA','#B4437A','rgba(255,255,255,.75)','#FFFFFF','#9FC3EE'],grp:'pink'},
+      lav:{n:'ラベンダー',c:['#F7F4FE','#EAE5FB','#CFC6F2','#5B4BA8','rgba(255,255,255,.7)','#FFFFFF','#F5C6DA'],grp:'purple'},
+      milk:{n:'ミルク',c:['#FFFFFF','#F7FAFE','#E8F1FA','#4E7FCF','rgba(157,184,221,.35)','#CFE0F5','#F5C6DA'],grp:'blue'},
+      mint:{n:'ミント',c:['#F1FBF8','#DDF3EC','#C3E9DC','#2F7A64','rgba(255,255,255,.7)','#FFFFFF','#F5C6DA'],grp:'green'},
+      yume:{n:'ゆめかわ',c:['#FCE3EE','#EAE5FB','#D6E4F1','#5B4BA8','rgba(255,255,255,.7)','#FFFFFF','#FFE08A'],grp:'purple'},
+      night:{n:'夜空',c:['#1B2152','#2B3170','#3E3F8C','#F5F2FF','rgba(255,255,255,.28)','#FFE08A','#F5C6DA'],g:'120,100,200',grp:'dark'},
+      sora:{n:'あおぞら',c:['#9CC8F0','#BBDAF5','#E1EEFA','#2D4F8F','rgba(255,255,255,.6)','#FFFFFF','#FFE08A'],grp:'blue'},
+      ice:{n:'こおり',c:['#F4FBFF','#DCF0FA','#BFE3F5','#1F5A85','rgba(255,255,255,.75)','#FFFFFF','#A8D8F0'],g:'150,205,240',grp:'blue'},
+      teal:{n:'ティール',c:['#E6F6F6','#C5E8E8','#9ED6D8','#1D6A70','rgba(255,255,255,.7)','#FFFFFF','#BFE9F0'],g:'130,205,210',grp:'green'},
+      bviolet:{n:'あおむらさき',c:['#ECEBFB','#D3D2F4','#B3B4EA','#3B3F9E','rgba(255,255,255,.7)','#FFFFFF','#BFD6F5'],g:'150,160,235',grp:'purple'},
+      silver:{n:'シルバー',c:['#F5F7FA','#E3E8EE','#CBD3DD','#4A5668','rgba(255,255,255,.75)','#FFFFFF','#B9D4F0'],g:'175,195,225',grp:'blue'},
+      cobalt:{n:'コバルト',c:['#DCE8FB','#B7CFF5','#8FB2EE','#1E3F8F','rgba(255,255,255,.65)','#FFFFFF','#FFE08A'],g:'110,160,240',grp:'blue'},
+      gray:{n:'グレー',c:['#F2F3F5','#DDDFE4','#C3C7CF','#454B5A','rgba(255,255,255,.7)','#FFFFFF','#B9D4F0'],g:'190,195,210',grp:'blue'},
+      sage:{n:'セージ',c:['#F3F7EE','#DDE8D3','#C4D6B6','#4B6B3E','rgba(255,255,255,.7)','#FFFFFF','#F5C6DA'],g:'180,215,160',grp:'green'},
+      melon:{n:'メロン',c:['#F4FBE9','#E0F3C8','#C9E8A3','#3F7A2B','rgba(255,255,255,.7)','#FFFFFF','#FFE08A'],g:'190,230,140',grp:'green'},
+      grape:{n:'ぶどう',c:['#EFE6FA','#D9C7F2','#BEA3E8','#5A2E9A','rgba(255,255,255,.65)','#FFFFFF','#FFE08A'],g:'190,150,240',grp:'purple'},
+      lilac:{n:'ライラック',c:['#F8F0FB','#EBD9F5','#DAB9EC','#7A3C9E','rgba(255,255,255,.7)','#FFFFFF','#BFD6F5'],g:'225,175,235',grp:'purple'},
+      rose:{n:'ローズ',c:['#FFE9EE','#FAC9D6','#F2A3B8','#A3294F','rgba(255,255,255,.65)','#FFFFFF','#FFE08A'],g:'245,150,175',grp:'pink'},
+      sakura:{n:'さくら',c:['#FFF8F9','#FDE9ED','#F9D3DB','#B05A72','rgba(255,255,255,.75)','#FFFFFF','#BFD6F5'],g:'255,215,225',grp:'pink'},
+      berry:{n:'ベリー',c:['#FFE6F2','#FFC2DE','#FF96C4','#A3175E','rgba(255,255,255,.6)','#FFFFFF','#FFE08A'],g:'255,130,190',grp:'pink'},
+      lemon:{n:'レモン',c:['#FFFBE6','#FFF2B8','#FFE48A','#8A6200','rgba(255,255,255,.7)','#FFFFFF','#F5C6DA'],g:'255,225,130',grp:'warm'},
+      peach:{n:'ピーチ',c:['#FFF3EA','#FFE0CC','#FFC9A8','#B25A1E','rgba(255,255,255,.7)','#FFFFFF','#F5C6DA'],g:'255,200,160',grp:'warm'},
+      coral:{n:'コーラル',c:['#FFEDE8','#FFD3C7','#FFB5A3','#A8402E','rgba(255,255,255,.65)','#FFFFFF','#FFE08A'],g:'255,170,150',grp:'warm'},
+      cream:{n:'クリーム',c:['#FFFDF6','#FBF1DC','#F3E2BC','#7A5A2A','rgba(255,255,255,.75)','#FFFFFF','#F5C6DA'],g:'250,225,170',grp:'warm'},
+      sunset:{n:'ゆうやけ',c:['#FFE3C7','#F9B7A5','#C9A0E0','#7A2E5E','rgba(255,255,255,.6)','#FFFFFF','#FFE08A'],g:'250,170,170',grp:'warm'},
+      forest:{n:'もり',c:['#0F2A26','#1B4038','#2B5E52','#E9FFF6','rgba(255,255,255,.22)','#C8F5E0','#FFE08A'],g:'60,160,130',grp:'dark'},
+      plum:{n:'プラム',c:['#2A1240','#43206A','#5E2E8F','#F6EBFF','rgba(255,255,255,.25)','#E9C8FF','#FFE08A'],g:'170,100,230',grp:'dark'},
+      ink:{n:'すみ',c:['#14161C','#232733','#343A4A','#F2F4F8','rgba(255,255,255,.2)','#D6E0F2','#B9D4F0'],g:'120,140,190',grp:'dark'},
+      wine:{n:'ワイン',c:['#3A1020','#5C1B36','#7E2A4C','#FFEDF3','rgba(255,255,255,.25)','#FFC7DA','#FFE08A'],g:'220,100,140',grp:'dark'},
+      navy:{n:'ネイビー',c:['#101C3D','#1B2D5C','#2B4585','#EAF2FF','rgba(255,255,255,.25)','#BFE0FF','#C9C2F5'],g:'80,130,230',grp:'dark'}
     };
-    var DARK={night:1,navy:1};
+    var DARK={night:1,navy:1,forest:1,plum:1,ink:1,wine:1};
+    var GRP=[['blue','ブルー'],['green','グリーン'],['purple','パープル'],['pink','ピンク'],['warm','あたたかい'],['dark','ダーク']];
     var ILL={hero:{n:'目玉焼き',src:'../img/hero.webp',cut:true},tup:{n:'たぬき頭',src:'../img/tanuki-up.webp',cut:true},thug:{n:'たぬき抱っこ',src:'../img/tanuki-hug.webp',cut:true},chibi:{n:'ちび',src:'../img/chibi.webp',cut:true},photo:{n:'実写',src:'../img/photo-maid.webp',cut:false}};
     var imgs={}, userImg=null;
     var ready=Promise.all([
@@ -1058,6 +1081,12 @@
     })();
     fontListeners.push(redraw);
     var sw=$('wallColor'); Object.keys(THEME).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.dataset.v=k; b.style.setProperty('--c','linear-gradient('+THEME[k].c[0]+','+THEME[k].c[2]+')'); b.innerHTML='<i></i>'+THEME[k].n; sw.appendChild(b); });
+    var curGrp=(THEME[st.color]&&THEME[st.color].grp)||'blue', gbox=$('wallColorGrp');
+    GRP.forEach(function(g){ var b=document.createElement('button'); b.type='button'; b.dataset.g=g[0]; b.textContent=g[1]; b.onclick=function(){ curGrp=g[0]; applyGrp(); }; gbox.appendChild(b); });
+    function applyGrp(){
+      Array.prototype.forEach.call(gbox.children,function(b){ b.setAttribute('aria-pressed',b.dataset.g===curGrp?'true':'false'); });
+      Array.prototype.forEach.call(sw.children,function(b){ b.hidden=(THEME[b.dataset.v].grp!==curGrp); });
+    }
     var SEGS=[['wallMode','mode'],['wallColor','color'],['wallPattern','pattern'],['wallDeco','deco'],['wallLogo','logo'],['wallMsgStyle','msgStyle'],['wallCal','cal'],['wallCalMonth','calMonth'],['wallIllus','ill']];
     var accs=document.querySelectorAll('[data-view="wall"] .acc');
     Array.prototype.forEach.call(accs,function(d){ d.addEventListener('toggle',function(){ if(!d.open) return;
@@ -1076,7 +1105,7 @@
       $('wallCalHint').textContent=!on?'カレンダーなしの壁紙になります。':(c.m+1)+'月のカレンダーが画面の下に入ります。日曜・祝日はピンク、土曜は水色。♡の日はドットのハートがつきます。ひとことはカレンダーの中に1行で入ります。'; }
     function syncUI(){
       SEGS.forEach(function(p){ Array.prototype.forEach.call($(p[0]).children,function(b){ b.setAttribute('aria-pressed',(!userImg||p[1]!=='ill')&&b.dataset.v===st[p[1]]?'true':'false'); }); });
-      $('wallHalo').checked=!!st.halo; $('wallTicker').checked=!!st.ticker; $('wallMsg').value=st.msg||''; $('wallCalMarks').value=st.calMarks||''; $('wallPos').value=st.pos; $('wallZoom').value=st.zoom; calHint();
+      applyGrp(); $('wallHalo').checked=!!st.halo; $('wallTicker').checked=!!st.ticker; $('wallMsg').value=st.msg||''; $('wallCalMarks').value=st.calMarks||''; $('wallPos').value=st.pos; $('wallZoom').value=st.zoom; calHint();
     }
     SEGS.forEach(function(p){ if(p[1]==='ill') return; Array.prototype.forEach.call($(p[0]).children,function(b){ b.onclick=function(){ st[p[1]]=b.dataset.v; saveSt(); syncUI(); redraw(); }; }); });
     $('wallHalo').onchange=function(){ st.halo=this.checked; saveSt(); redraw(); };
@@ -1089,7 +1118,7 @@
       function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
       st.color=pick(Object.keys(THEME)); st.pattern=pick(['paw','grid','dot','heart','star','plain']); st.deco=pick(['angel','angel','heart','kira','paw','egg']);
       if(!userImg) st.ill=pick(Object.keys(ILL)); st.mode=pick(['standard','window','polaroid','circle','heart','full']); st.halo=Math.random()<.7; st.ticker=Math.random()<.5; st.logo=pick(['top','top','bottom']); st.msgStyle=pick(['plain','window','hl']);
-      saveSt(); syncUI(); redraw();
+      curGrp=THEME[st.color].grp||curGrp; saveSt(); syncUI(); redraw();
     };
     $('wallFile').onchange=function(){ var f=this.files&&this.files[0]; if(!f) return;
       loadImg(URL.createObjectURL(f)).then(function(i){ userImg=i; if(!i) say($('wallMsgOut'),'画像を読み込めませんでした',true); else if(st.mode==='standard'){ st.mode='window'; } syncUI(); redraw(); }); };
