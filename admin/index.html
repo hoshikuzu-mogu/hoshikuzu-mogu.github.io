@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261129015753">
+<meta name="build" content="20261217135539">
 <meta name="theme-color" content="#D6E4F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -111,7 +111,7 @@
   .nowBox__val{margin-top:2px;font-family:var(--maru);font-weight:700;font-size:16px}
   .nowBox__val small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--sub)}
   .nowBox.is-empty .nowBox__val{color:var(--sub);font-size:14px}
-  .nowBox__del{margin-top:12px;width:100%;min-height:44px;border-color:#E9A2BF;background:#FFF3F8;color:#B4437A;font-size:14px}
+  .nowBox__del{margin-top:12px;width:auto;min-height:36px;padding:0 14px;opacity:.8;border-color:#E9A2BF;background:#FFF3F8;color:#B4437A;font-size:14px}
   .sch{display:grid;gap:8px;margin-top:16px}
   .schRow{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:start;padding:10px;border-radius:14px;background:rgba(255,255,255,.75);border:1.5px solid var(--line)}
   .schDay{display:grid;place-items:center;height:56px;border-radius:12px;background:var(--mizu);color:#fff;font-family:var(--maru);font-weight:700;font-size:15px;line-height:1.15;text-align:center}
@@ -1103,11 +1103,11 @@
       if(!confirm('この壁紙を、スタンプカードのごほうびに設定します。よろしいですか？')) return;
       var b=this; b.disabled=true; say($('wallMsgOut'),'設定しています…');
       var data=cv.toDataURL('image/jpeg',.85); if(data.length>2800000) data=cv.toDataURL('image/jpeg',.7);
-      call('mogu_wallpaper_admin',{p_action:'save',p_image:data}).then(function(r){ showNow(r); say($('wallMsgOut'),'設定しました！これからスタンプカードをいっぱいにした人にはこの壁紙が届きます'); $('wallNow').scrollIntoView({behavior:'smooth',block:'center'}); })
+      call('mogu_wallpaper_admin',{p_action:'save',p_image:data}).then(function(r){ showNow(r); say($('wallMsgOut'),'設定しました！これからスタンプカードをいっぱいにした人にはこの壁紙が届きます'); })
         .catch(function(e){ fail(e,$('wallMsgOut')); }).then(function(){ b.disabled=false; });
     };
     $('wallClear').onclick=function(){
-      if(!confirm('ごほうび壁紙を、標準の壁紙に戻します。よろしいですか？')) return;
+      if(!confirm('いま設定中のごほうび壁紙を外して、標準の壁紙（目玉焼きのもぐ）に戻します。\n本当によろしいですか？')) return;
       call('mogu_wallpaper_admin',{p_action:'clear'}).then(function(r){ showNow(r); say($('wallMsgOut'),'標準の壁紙に戻しました'); }).catch(function(e){ fail(e,$('wallMsgOut')); });
     };
   })();
