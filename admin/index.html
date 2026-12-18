@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261217160739">
+<meta name="build" content="20261218164500">
 <meta name="theme-color" content="#D6E4F1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -221,6 +221,7 @@
       <button type="button" data-t="sch"><span class="ic">◷</span><span class="lb">予定表</span><span class="st">画像をつくる</span></button>
       <button type="button" data-t="wall"><span class="ic">✿</span><span class="lb">ごほうび壁紙</span><span class="st">スタンプの壁紙</span></button>
       <button type="button" data-t="shop"><span class="ic">★</span><span class="lb">ショップ</span><span class="st" id="tlShop">BASEのリンク</span></button>
+      <button type="button" data-t="rank"><span class="ic">♛</span><span class="lb">ゲームランキング</span><span class="st">変な名前を消す</span></button>
       <button type="button" data-t="ev" class="wide"><span class="ic">✦</span><span class="lb">カウントダウン</span><span class="st">デビュー記念日・イベント</span></button>
     </div>
     <div class="backbar" id="backbar" hidden><button type="button" id="backBtn">‹ もどる</button><b id="backTitle"></b></div>
@@ -422,6 +423,14 @@
       <p class="msg" id="evMsg"></p>
       <h2>登録しているもの</h2>
       <ul id="evList"><li class="empty">読み込み中…</li></ul>
+    </div>
+
+    <!-- もぐキャッチのランキング -->
+    <div data-view="rank" hidden>
+      <p class="msg" id="rkAdMsg"></p>
+      <h2 style="margin-top:12px">もぐキャッチのランキング（上位100人・高い順）</h2>
+      <ul id="rkAdList"><li class="empty">読み込み中…</li></ul>
+      <button class="reload" id="rkAdReload" type="button">最新にする</button>
     </div>
 
     <div data-view="shop" hidden>
@@ -1289,7 +1298,28 @@
   };
 
   // ---- タブ ----
-  var LOAD={req:loadReq,msg:loadMsg,sch:function(){ return window.loadSch(); },wall:function(){ return window.loadWall(); },ev:loadEv,shop:loadShop,song:loadSongs,post:loadPosts};
+  function loadRank(){
+    say($('rkAdMsg'),'');
+    return call('mogu_rank_admin',{p_action:'list'}).then(function(d){ renderRank(d.items||[]); })
+      .catch(function(e){ $('rkAdList').innerHTML='<li class="empty">読み込めませんでした</li>'; fail(e,$('rkAdMsg')); });
+  }
+  function renderRank(items){
+    var ul=$('rkAdList'); ul.innerHTML='';
+    if(!items.length){ ul.innerHTML='<li class="empty">まだだれものっていません</li>'; return; }
+    items.forEach(function(it,i){
+      var li=document.createElement('li'); li.className='rq';
+      var left=document.createElement('div');
+      var c=document.createElement('div'); c.className='c'; c.style.marginTop='0'; c.textContent=(i+1)+'位  '+(it.name||'（なまえなし）')+'  '+it.v+'pt'; left.appendChild(c);
+      var m=document.createElement('small'); m.className='m'; m.textContent=fmt(it.at); left.appendChild(m);
+      var acts=document.createElement('div'); acts.className='acts';
+      var d=document.createElement('button'); d.className='del'; d.type='button'; d.textContent='消す';
+      d.onclick=function(){ if(!confirm('「'+(it.name||'なまえなし')+'」の記録を消す？'))return; d.disabled=true;
+        call('mogu_rank_admin',{p_action:'delete',p_uid:it.uid}).then(function(r){ renderRank(r.items||[]); say($('rkAdMsg'),'消しました'); }).catch(function(e){ d.disabled=false; fail(e,$('rkAdMsg')); }); };
+      acts.appendChild(d); li.appendChild(left); li.appendChild(acts); ul.appendChild(li);
+    });
+  }
+  $('rkAdReload').onclick=loadRank;
+  var LOAD={rank:loadRank,req:loadReq,msg:loadMsg,sch:function(){ return window.loadSch(); },wall:function(){ return window.loadWall(); },ev:loadEv,shop:loadShop,song:loadSongs,post:loadPosts};
   function showTab(name){
     document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected',t.dataset.tab===name?'true':'false'); });
     document.querySelectorAll('[data-view]').forEach(function(v){ v.hidden=v.dataset.view!==name; });
@@ -1299,7 +1329,7 @@
   document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ showTab(t.dataset.tab); }; });
 
   // ---- タッチパネル方式：トップは大きなボタン、えらぶと中身が開く ----
-  var TILE={song:'歌える曲',req:'リクエスト',msg:'おてがみ',post:'Xのポスト',sch:'予定表',wall:'ごほうび壁紙',ev:'カウントダウン',shop:'ショップ'};
+  var TILE={song:'歌える曲',req:'リクエスト',msg:'おてがみ',post:'Xのポスト',sch:'予定表',wall:'ごほうび壁紙',rank:'ゲームランキング',ev:'カウントダウン',shop:'ショップ'};
   function openPanel(){
     document.querySelectorAll('[data-view]').forEach(function(v){ v.hidden=true; });
     $('panel').hidden=false; $('backbar').hidden=true; window.scrollTo(0,0);

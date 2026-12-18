@@ -6,7 +6,7 @@
 <title>もぐキャッチ｜星屑もぐ公式サイト</title>
 <meta name="description" content="星屑もぐのミニゲーム。もぐちゃんを動かして、空から降るたぬきと天使アイテムをキャッチ！">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218151000">
+<meta name="build" content="20261218164500">
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星屑もぐ 公式サイト">
@@ -123,6 +123,23 @@
   .credit ul{list-style:none;margin:4px 0 0;padding:0}
   .credit a{color:var(--blue-d);text-decoration:underline;text-underline-offset:2px}
   .foot{position:relative;z-index:1;text-align:center;padding:10px 16px 40px;font-family:var(--px);font-size:18px;color:var(--sub)}
+  .gov__name{display:grid;gap:6px;justify-items:center;width:100%}
+  .gov__name input{width:100%;height:40px;border:1.5px solid var(--frame);border-radius:6px;background:#fff;padding:0 10px;font-size:16px;text-align:center;color:var(--ink)}
+  .gov__rk{font-family:var(--dot);font-size:14px;color:var(--blue-d);min-height:1.4em}
+  .gov__msg{font-size:12px;color:var(--sub);min-height:1.2em}
+  .rklist{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:2px;text-align:left}
+  .rklist li{display:grid;grid-template-columns:30px 1fr auto;gap:6px;align-items:center;height:25px;line-height:1;padding:0 8px;background:rgba(255,255,255,.75);border-radius:4px;font-size:13px}
+  .rklist li.me{background:#FFF4C7;outline:1.5px solid #FFC83D}
+  #rkEdit{grid-template-columns:1fr auto;gap:6px;align-items:center}
+  #rkEdit input{height:34px;font-size:15px}
+  .rklist .r{font-family:var(--px);font-size:17px;color:var(--blue)}
+  .rklist .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rklist .v{font-family:var(--px);font-size:17px;color:var(--blue-d)}
+  .rklist .empty{display:block;text-align:center;color:var(--sub);background:none}
+  .gbtn--s2{height:34px;padding:0 14px;font-size:13px}
+  #ovRank{z-index:4;padding:8px}
+  #ovRank .gov__box{gap:6px}
+  #ovRank .gov__ttl{font-size:19px;line-height:1.1}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -154,6 +171,7 @@
           <p class="gov__how"><span>ゆびでもぐを動かして</span><span>いいたぬきをキャッチ！</span><span>天使アイテムは 3pt</span><span>めだまやきは 5pt</span><span>赤く光る わるいたぬきは よけてね</span></p>
           <p class="gov__bads"><img src="img/tanu-nirami.webp" alt="" width="46" height="46"><img src="img/tanu-ne.webp" alt="" width="46" height="46"><img src="img/tanu-tokai.webp" alt="" width="46" height="46"><img src="img/tanu-kagero.webp" alt="" width="46" height="46"></p>
           <button class="gbtn" id="btnStart" type="button">はじめる</button>
+          <button class="gbtn gbtn--sub" id="btnRank1" type="button">ランキング</button>
         </div>
       </div>
       <div class="gov" id="ovOver" hidden>
@@ -162,10 +180,29 @@
           <p class="gov__score"><span id="finalScore">0</span><small style="font-size:22px">pt</small></p>
           <p class="gov__rank" id="finalRank"></p>
           <p class="gov__best" id="finalBest"></p>
+          <div class="gov__name" id="rkForm" hidden>
+            <input id="rkName" type="text" maxlength="12" placeholder="なまえ（12もじまで）" autocomplete="off">
+            <button class="gbtn gbtn--s2" id="btnRkSend" type="button">ランキングにのせる</button>
+          </div>
+          <p class="gov__rk" id="rkLine"></p>
           <div class="gov__row">
             <button class="gbtn" id="btnRetry" type="button">もういちど</button>
             <a class="gbtn gbtn--sub" id="btnShare" href="#" target="_blank" rel="noopener" style="display:inline-grid;place-items:center">Xでシェア</a>
+            <button class="gbtn gbtn--sub" id="btnRank2" type="button">ランキング</button>
           </div>
+        </div>
+      </div>
+      <div class="gov" id="ovRank" hidden>
+        <div class="gov__box">
+          <p class="gov__ttl">RANKING</p>
+          <ol class="rklist" id="rkList"><li class="empty">よみこみ中…</li></ol>
+          <p class="gov__rk" id="rkMe"></p>
+          <div class="gov__name" id="rkEdit" hidden>
+            <input id="rkName2" type="text" maxlength="12" placeholder="なまえ" autocomplete="off">
+            <button class="gbtn gbtn--sub gbtn--s2" id="btnRkRename" type="button">なまえをかえる</button>
+          </div>
+          <p class="gov__msg" id="rkMsg"></p>
+          <button class="gbtn gbtn--s2" id="btnRankClose" type="button">とじる</button>
         </div>
       </div>
     </div>
@@ -204,7 +241,7 @@
   var imgs={};
   function load(k,src){ var im=new Image(); im.src=src; imgs[k]=im; return im; }
   TANU.concat(BAD).forEach(function(n){ load('t_'+n,'img/tanu-'+n+'.webp'); });
-  load('mogu','img/chibi.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp');
+  load('mogu','img/chibi.webp'); load('cushion','img/puffy-glow.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp');
 
   var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
   var elScore=document.getElementById('score'), elCombo=document.getElementById('combo'), elLives=document.getElementById('lives');
@@ -237,6 +274,43 @@
     over:function(){ [523,440,370,294].forEach(function(f,i){ tone(f,f*.97,.22,'triangle',.12,i*.16); }); }
   };
 
+
+  /* ---- みんなのランキング（Supabase） ---- */
+  var SB='https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/', KEY='sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC';
+  function rpc(fn,body){
+    return fetch(SB+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})})
+      .then(function(r){ return r.json().catch(function(){return null;}).then(function(d){ if(!r.ok) throw new Error('server'); return d; }); });
+  }
+  var uid=ls('mogu_catch_uid');
+  if(!uid){ uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,12); ls('mogu_catch_uid',uid); }
+  var myName=ls('mogu_catch_name')||'';
+  var elRkForm=document.getElementById('rkForm'), elRkName=document.getElementById('rkName'), elRkLine=document.getElementById('rkLine');
+  var ovRank=document.getElementById('ovRank'), elRkList=document.getElementById('rkList'), elRkMe=document.getElementById('rkMe');
+  var elRkEdit=document.getElementById('rkEdit'), elRkName2=document.getElementById('rkName2'), elRkMsg=document.getElementById('rkMsg');
+  function cleanName(v){ return String(v||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,12); }
+  function rkLine(d){ return d&&d.me?('ぜんこく '+d.me.r+'位 / '+d.total+'人中'):''; }
+  function submitScore(sc,done){
+    rpc('mogu_rank_submit',{p_uid:uid,p_name:myName,p_v:sc}).then(function(d){ done(d); }).catch(function(){ done(null); });
+  }
+  function showRank(){
+    ovRank.hidden=false; elRkList.innerHTML='<li class="empty">よみこみ中…</li>'; elRkMe.textContent=''; elRkMsg.textContent='';
+    elRkEdit.hidden=!myName&&best<1; elRkName2.value=myName;
+    rpc('mogu_rank_get',{p_uid:uid}).then(function(d){
+      elRkList.innerHTML='';
+      var top=(d&&d.top||[]).slice(0,10);
+      if(!top.length){ elRkList.innerHTML='<li class="empty">まだだれもいないよ！</li>'; }
+      top.forEach(function(t){
+        var li=document.createElement('li'); if(t.me) li.className='me';
+        var a=document.createElement('span'); a.className='r'; a.textContent=t.r;
+        var b=document.createElement('span'); b.className='n'; b.textContent=t.name||'ななしさん';
+        var c=document.createElement('span'); c.className='v'; c.textContent=t.v+'pt';
+        li.appendChild(a); li.appendChild(b); li.appendChild(c); elRkList.appendChild(li);
+      });
+      elRkMe.textContent=d&&d.me?('あなた: '+d.me.r+'位 / '+d.total+'人中 ('+d.me.v+'pt)'):'';
+      elRkEdit.hidden=!(d&&d.me);
+    }).catch(function(){ elRkList.innerHTML='<li class="empty">よみこめなかったよ</li>'; });
+  }
+
   /* ---- ゲームの状態 ---- */
   var S={run:false,t:0,score:0,lives:3,combo:0,items:[],parts:[],px:W/2,tx:W/2,spawn:0,shake:0,over:false};
   var bgStars=[]; for(var i=0;i<40;i++) bgStars.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.4,p:Math.random()*6.28});
@@ -257,7 +331,7 @@
   window.addEventListener('resize',resize);
 
   function reset(){
-    S.t=0; S.score=0; S.lives=3; S.combo=0; S.items=[]; S.parts=[]; S.px=W/2; S.tx=W/2; S.spawn=.6; S.shake=0; S.flash=0; S.over=false;
+    S.t=0; S.score=0; S.lives=3; S.combo=0; S.items=[]; S.parts=[]; S.px=W/2; S.tx=W/2; S.spawn=.6; S.caught=[]; S.bump=0; S.shake=0; S.flash=0; S.over=false;
     paintLives(); paintHud();
   }
   function startGame(){
@@ -306,11 +380,17 @@
     document.getElementById('finalBest').textContent=isBest&&S.score>0?'ベストこうしん！':('ベスト '+best+'pt');
     var txt='星屑もぐ もぐキャッチで '+S.score+'pt とったよ！ #もぐもぐくずもち';
     document.getElementById('btnShare').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://hoshikuzu-mogu.github.io/game.html');
+    elRkLine.textContent=''; elRkForm.hidden=true;
+    if(S.score>=1){
+      if(myName){ elRkLine.textContent='ランキングに送っています…'; submitScore(S.score,function(d){ elRkLine.textContent=d?rkLine(d):'（ランキングにつながらなかったよ）'; }); }
+      else { elRkName.value=''; elRkForm.hidden=false; document.getElementById('btnRkSend').disabled=false; }
+    }
     setTimeout(function(){ ovOver.hidden=false; },500);
   }
 
   var MW=84, MH=86, MTOP=H-MH;   // もぐちゃんの大きさと位置（画面の下にぴったり）
-  var CATCH_Y=MTOP+14, CATCH_HW=30;
+  var CUSH_W=76, CUSH_H=67, CUSH_Y=MTOP-6;   // もぐちゃんが頭の上でかかえるハートのクッション
+  var CATCH_Y=CUSH_Y-CUSH_H*.28, CATCH_HW=32;
   function update(dt){
     S.t+=dt;
     S.px+=(S.tx-S.px)*Math.min(1,dt*18);
@@ -319,7 +399,7 @@
       var it=S.items[i]; it.y+=it.vy*dt;
       var bot=it.y+it.h*.35;
       if(bot>=CATCH_Y && it.y<H-20 && Math.abs(it.x-S.px)<CATCH_HW+it.w*.3){
-        S.items.splice(i,1);
+        S.items.splice(i,1); S.bump=1; S.caught.push({img:it,x:it.x-S.px,y:it.y,t:0,bad:it.type==='bad'});
         if(it.type==='bad'){ S.flash=.3; SE.hit(); addParts(it.x,it.y,'#E5486B',10); loseLife(); }
         else if(it.type==='egg'){ SE.egg(); S.combo++; S.score+=5; addParts(it.x,it.y,'#FFC83D',14); paintHud(); }
         else if(it.type==='halo'||it.type==='wing'){ SE.angel(); S.combo++; S.score+=3; addParts(it.x,it.y,'#FFFFFF',12); paintHud(); }
@@ -335,6 +415,8 @@
       var p=S.parts[j]; p.life-=dt; if(p.life<=0){ S.parts.splice(j,1); continue; }
       p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=260*dt;
     }
+    for(var k=S.caught.length-1;k>=0;k--){ S.caught[k].t+=dt; if(S.caught[k].t>.22) S.caught.splice(k,1); }
+    if(S.bump>0) S.bump=Math.max(0,S.bump-dt*5);
     if(S.shake>0) S.shake-=dt;
     if(S.flash>0) S.flash-=dt;
   }
@@ -366,6 +448,19 @@
     });
 
     pic('mogu',S.px,MTOP+MH/2,MW,MH);
+    // ハートのクッション（うけとると ぷにっと へこむ）
+    var bk=Math.sin(S.bump*Math.PI), cim=imgs.cushion;
+    var cx0=S.px, cy0=CUSH_Y+Math.sin(tt*3)*1.5;
+    if(cim&&cim.complete&&cim.naturalWidth){
+      ctx.save(); ctx.translate(cx0,cy0+CUSH_H/2); ctx.scale(1+.08*bk,1-.16*bk); ctx.drawImage(cim,-CUSH_W/2,-CUSH_H,CUSH_W,CUSH_H); ctx.restore();
+    }
+    (S.caught||[]).forEach(function(c){
+      var u=c.t/.22, it=c.img; ctx.save(); ctx.globalAlpha=1-u*u; ctx.translate(S.px+c.x*(1-u),CATCH_Y+8+u*14); ctx.scale(1-.5*u,1-.5*u);
+      var key=(it.type==='tanu'||it.type==='bad')?it.img:it.type;
+      if(it.type==='egg'){ ctx.scale(it.w/40,it.w/40); ctx.translate(-20,-20); ctx.fillStyle='#FFFDF6'; ctx.fill(EGG); ctx.fillStyle='#FFC83D'; ctx.beginPath(); ctx.arc(20,20,7.2,0,6.28); ctx.fill(); }
+      else { var im=imgs[key]; if(im&&im.complete&&im.naturalWidth) ctx.drawImage(im,-it.w/2,-it.h/2,it.w,it.h); }
+      ctx.restore();
+    });
     S.parts.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.life*2); ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,2.6,0,6.28); ctx.fill(); });
     ctx.globalAlpha=1;
     if(S.flash>0){ ctx.fillStyle='rgba(229,72,107,'+(S.flash/.3*.3)+')'; ctx.fillRect(-10,-10,W+20,H+20); }
@@ -391,6 +486,19 @@
 
   document.getElementById('btnStart').addEventListener('click',startGame);
   document.getElementById('btnRetry').addEventListener('click',startGame);
+  document.getElementById('btnRkSend').addEventListener('click',function(){
+    var nm=cleanName(elRkName.value); if(!nm){ elRkLine.textContent='なまえを入れてね'; return; }
+    myName=nm; ls('mogu_catch_name',nm); this.disabled=true; elRkLine.textContent='ランキングに送っています…';
+    var sc=S.score;
+    submitScore(Math.max(sc,best>sc?best:sc),function(d){ elRkForm.hidden=!!d; document.getElementById('btnRkSend').disabled=false; elRkLine.textContent=d?rkLine(d):'（ランキングにつながらなかったよ）'; });
+  });
+  document.getElementById('btnRank1').addEventListener('click',showRank);
+  document.getElementById('btnRank2').addEventListener('click',showRank);
+  document.getElementById('btnRankClose').addEventListener('click',function(){ ovRank.hidden=true; });
+  document.getElementById('btnRkRename').addEventListener('click',function(){
+    var nm=cleanName(elRkName2.value); if(!nm){ elRkMsg.textContent='なまえを入れてね'; return; }
+    rpc('mogu_rank_rename',{p_uid:uid,p_name:nm}).then(function(){ myName=nm; ls('mogu_catch_name',nm); elRkMsg.textContent='なまえをかえたよ'; showRank(); setTimeout(function(){ elRkMsg.textContent='かえたよ！'; },400); }).catch(function(){ elRkMsg.textContent='うまくいかなかったよ'; });
+  });
   btnSound.addEventListener('click',function(){ soundOn=!soundOn; ls('mogu_catch_sound',soundOn); paintSoundBtn(); if(soundOn){ audio(); tone(880,1320,.1,'triangle',.1); } });
   document.addEventListener('visibilitychange',function(){ if(document.hidden&&S.run){ S.run=false; ovStart.hidden=false; document.querySelector('#ovStart .gov__ttl').textContent='PAUSE'; document.getElementById('btnStart').textContent='つづきから'; S._paused=true; } });
 
