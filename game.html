@@ -6,7 +6,7 @@
 <title>もぐキャッチ｜星屑もぐ公式サイト</title>
 <meta name="description" content="星屑もぐのミニゲーム。もぐちゃんを動かして、空から降るたぬきと天使アイテムをキャッチ！">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218141000">
+<meta name="build" content="20261218145000">
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星屑もぐ 公式サイト">
@@ -97,7 +97,8 @@
   .gov__box{width:min(300px,100%);display:grid;gap:10px;justify-items:center}
   .gov__ttl{font-family:var(--dot);font-size:22px;letter-spacing:.08em;color:var(--blue-d);line-height:1.4}
   .gov__tanu{width:84px;height:86px;object-fit:contain}
-  .gov__err{width:76px;height:auto;outline:3px solid #E5486B;outline-offset:2px;box-shadow:0 0 14px rgba(229,72,107,.7)}
+  .gov__bads{display:flex;gap:6px;justify-content:center}
+  .gov__bads img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 5px rgba(229,72,107,.95))}
   .gov__how{font-size:13px;line-height:1.9;color:var(--sub)}
   .gov__how span{display:block;white-space:nowrap}
   .gov__score{font-family:var(--px);font-size:46px;line-height:1;color:var(--blue)}
@@ -150,8 +151,8 @@
         <div class="gov__box">
           <p class="gov__ttl">MOGU CATCH</p>
           <img class="gov__tanu" id="startTanu" src="img/chibi.webp" alt="" width="84" height="86">
-          <p class="gov__how"><span>ゆびでもぐを動かして</span><span>たぬきをキャッチ！</span><span>天使アイテムは 3pt</span><span>めだまやきは 5pt</span><span>この ERROR 窓はよけてね</span></p>
-          <img class="gov__err" src="img/err-1.webp" alt="" width="72" height="47">
+          <p class="gov__how"><span>ゆびでもぐを動かして</span><span>いいたぬきをキャッチ！</span><span>天使アイテムは 3pt</span><span>めだまやきは 5pt</span><span>赤く光る わるいたぬきは よけてね</span></p>
+          <p class="gov__bads"><img src="img/tanu-nirami.webp" alt="" width="46" height="46"><img src="img/tanu-ne.webp" alt="" width="46" height="46"><img src="img/tanu-tokai.webp" alt="" width="46" height="46"><img src="img/tanu-kagero.webp" alt="" width="46" height="46"></p>
           <button class="gbtn" id="btnStart" type="button">はじめる</button>
         </div>
       </div>
@@ -178,8 +179,8 @@
     <b>あそびかた</b>
     <span>・ゆびで もぐちゃんを左右に動かすよ</span>
     <span>・パソコンは ← → キーでもOK</span>
-    <span>・たぬきを落とすとライフが1つへるよ</span>
-    <span>・赤く光るERROR窓に当たってもへるよ</span>
+    <span>・いいたぬきを落とすとライフが1つへるよ</span>
+    <span>・赤く光る わるいたぬきに当たってもへるよ</span>
     <span>・天使の輪とはねは落としてもOK</span>
   </div>
   <details class="credit">
@@ -197,12 +198,13 @@
 (function(){
   'use strict';
   var W=360, H=520;
-  // ふってくるのは明るい色のたぬき12種だけ（暗い色の ne / kagero / hanachochin は、よけるものと間違えやすいので使わない）
-  var TANU=["omekashi","nirami","hasamari","puri","almond","pa","hyoro","maru","uzumari","minaizo","mi","tokai"];
+  // ふってくる「いいたぬき」は11種。BAD の4種は「わるいたぬき」としてよける
+  var TANU=["omekashi","hasamari","puri","almond","pa","hyoro","maru","uzumari","minaizo","mi","hanachochin"];
+  var BAD=["nirami","ne","tokai","kagero"];   // わるいたぬき（番号 2・10・13・14）
   var imgs={};
   function load(k,src){ var im=new Image(); im.src=src; imgs[k]=im; return im; }
-  TANU.forEach(function(n){ load('t_'+n,'img/tanu-'+n+'.webp'); });
-  load('mogu','img/chibi.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp'); load('err','img/err-1.webp');
+  TANU.concat(BAD).forEach(function(n){ load('t_'+n,'img/tanu-'+n+'.webp'); });
+  load('mogu','img/chibi.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp');
 
   var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
   var elScore=document.getElementById('score'), elCombo=document.getElementById('combo'), elLives=document.getElementById('lives');
@@ -270,11 +272,11 @@
     for(var i=0;i<n;i++){ var a=Math.random()*6.28, v=40+Math.random()*90; S.parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:.5+Math.random()*.3,c:col}); }
   }
 
-  /* 降ってくるもの: たぬき(ふつう) / 天使アイテム(ボーナス) / めだまやき(5pt) / ERROR(よける) */
+  /* 降ってくるもの: いいたぬき(1pt) / 天使アイテム(3pt) / めだまやき(5pt) / わるいたぬき(よける) */
   function spawn(){
     var d=Math.min(S.t/90,1);
     var r=Math.random(), pErr=.12+.12*d, pEgg=.05, pAng=.11, it;
-    if(r<pErr) it={type:'err',w:78,h:51};
+    if(r<pErr) it={type:'bad',img:'t_'+BAD[Math.floor(Math.random()*BAD.length)],w:48,h:48};
     else if(r<pErr+pEgg) it={type:'egg',w:38,h:38};
     else if(r<pErr+pEgg+pAng) it=Math.random()<.5?{type:'halo',w:50,h:37}:{type:'wing',w:46,h:40};
     else it={type:'tanu',img:'t_'+TANU[Math.floor(Math.random()*TANU.length)],w:42,h:42};
@@ -318,7 +320,7 @@
       var bot=it.y+it.h*.35;
       if(bot>=CATCH_Y && it.y<H-20 && Math.abs(it.x-S.px)<CATCH_HW+it.w*.3){
         S.items.splice(i,1);
-        if(it.type==='err'){ S.flash=.3; SE.hit(); addParts(it.x,it.y,'#8D9AB8',10); loseLife(); }
+        if(it.type==='bad'){ S.flash=.3; SE.hit(); addParts(it.x,it.y,'#E5486B',10); loseLife(); }
         else if(it.type==='egg'){ SE.egg(); S.combo++; S.score+=5; addParts(it.x,it.y,'#FFC83D',14); paintHud(); }
         else if(it.type==='halo'||it.type==='wing'){ SE.angel(); S.combo++; S.score+=3; addParts(it.x,it.y,'#FFFFFF',12); paintHud(); }
         else { S.combo++; S.score+=1+Math.floor(S.combo/10); SE.tanu(S.combo); addParts(it.x,it.y,'#FFE08A',8); paintHud(); }
@@ -356,10 +358,9 @@
         ctx.fillStyle='#FFF0B8'; ctx.beginPath(); ctx.arc(17.6,17.6,2.2,0,6.28); ctx.fill();
       } else {
         if(it.type==='halo'||it.type==='wing'){ ctx.shadowColor='rgba(78,127,207,.55)'; ctx.shadowBlur=6; }
-        if(it.type==='err'){ ctx.shadowColor='rgba(229,72,107,'+(.65+.3*Math.sin(tt*8))+')'; ctx.shadowBlur=22; }
-        var key=it.type==='tanu'?it.img:it.type;
+        if(it.type==='bad'){ ctx.shadowColor='rgba(229,72,107,'+(.8+.2*Math.sin(tt*8))+')'; ctx.shadowBlur=14; }
+        var key=(it.type==='tanu'||it.type==='bad')?it.img:it.type;
         var im=imgs[key]; if(im&&im.complete&&im.naturalWidth) ctx.drawImage(im,-it.w/2,-it.h/2,it.w,it.h);
-        if(it.type==='err'){ ctx.shadowBlur=0; ctx.strokeStyle='#E5486B'; ctx.lineWidth=3; ctx.strokeRect(-it.w/2-2,-it.h/2-2,it.w+4,it.h+4); }
       }
       ctx.restore();
     });
