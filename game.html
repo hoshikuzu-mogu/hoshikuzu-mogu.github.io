@@ -6,7 +6,7 @@
 <title>もぐキャッチ｜星屑もぐ公式サイト</title>
 <meta name="description" content="星屑もぐのミニゲーム。もぐちゃんを動かして、空から降るたぬきと天使アイテムをキャッチ！">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218145000">
+<meta name="build" content="20261218151000">
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星屑もぐ 公式サイト">
@@ -198,8 +198,8 @@
 (function(){
   'use strict';
   var W=360, H=520;
-  // ふってくる「いいたぬき」は11種。BAD の4種は「わるいたぬき」としてよける
-  var TANU=["omekashi","hasamari","puri","almond","pa","hyoro","maru","uzumari","minaizo","mi","hanachochin"];
+  // ふってくる「いいたぬき」は10種(15番 hanachochin は使わない)。BAD の4種は「わるいたぬき」としてよける
+  var TANU=["omekashi","hasamari","puri","almond","pa","hyoro","maru","uzumari","minaizo","mi"];
   var BAD=["nirami","ne","tokai","kagero"];   // わるいたぬき（番号 2・10・13・14）
   var imgs={};
   function load(k,src){ var im=new Image(); im.src=src; imgs[k]=im; return im; }
