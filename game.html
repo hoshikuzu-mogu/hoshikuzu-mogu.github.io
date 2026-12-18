@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>たぬきキャッチ｜星屑もぐ公式サイト</title>
+<meta name="description" content="星屑もぐのミニゲーム。空から降る星をたぬきでキャッチ！目玉焼きはボーナス、くろい星はよけてね。">
+<meta name="theme-color" content="#D6E4F1">
+<meta name="build" content="20261218130500">
+<link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="星屑もぐ 公式サイト">
+<meta property="og:title" content="たぬきキャッチ｜星屑もぐ">
+<meta property="og:description" content="空から降る星をたぬきでキャッチ！目玉焼きはボーナスだよ ♡">
+<meta property="og:url" content="https://hoshikuzu-mogu.github.io/game.html">
+<meta property="og:image" content="https://hoshikuzu-mogu.github.io/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Syncopate:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --sky:#D6E4F1; --sky2:#C7D9EC; --ice:#EEF5FC; --white:#FFFFFF;
+    --blue:#4E7FCF; --blue-d:#33599B; --frame:#9DB8DD; --mizu:#86CDEE;
+    --pink:#F5C6DA; --pink2:#FCE3EE; --rose:#E77FAA; --lav:#CFC6F2; --lav2:#EAE5FB; --halo:#FFE08A;
+    --ink:#283452; --sub:#5F6E92; --dim:#8D9AB8;
+    --line:rgba(78,127,207,.22);
+    --jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    --dot:"DotGothic16","Osaka",var(--jp);
+    --px:"VT323","Courier New",monospace;
+    --wide:"Syncopate","Arial Black",sans-serif;
+    --wrap:min(760px, 100% - 32px);
+    --hh:52px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--hh) + 16px)}
+  body{
+    color:var(--ink);font-family:var(--jp);font-weight:500;line-height:1.8;letter-spacing:.03em;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+    background-color:var(--sky);
+    background-image:url("img/paw-tile.webp"),linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);
+    background-size:420px 420px,64px 64px,64px 64px;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(60% 40% at 100% 0%,rgba(245,198,218,.55),transparent 70%),radial-gradient(55% 45% at 0% 100%,rgba(207,198,242,.6),transparent 70%),radial-gradient(40% 30% at 0% 35%,rgba(255,255,255,.55),transparent 70%)}
+  a{color:inherit;text-decoration:none}
+  button,select,input{font:inherit;color:inherit}
+  button{background:none;border:0;cursor:pointer}
+  img{display:block;max-width:100%;height:auto}
+  :focus-visible{outline:2px dashed var(--blue);outline-offset:3px}
+  [hidden]{display:none!important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ヘッダー */
+  .header{position:fixed;top:0;left:0;right:0;z-index:21;padding-top:env(safe-area-inset-top,0px);
+    background:rgba(238,245,252,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--frame)}
+  .header__in{width:min(980px,100% - 32px);margin-inline:auto;height:var(--hh);display:flex;align-items:center;gap:10px}
+  .hbadge img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--white);border:1.5px solid var(--frame)}
+  .logo{font-family:var(--dot);font-size:17px;letter-spacing:.08em;white-space:nowrap}
+  .logo small{font-family:var(--px);font-size:16px;color:var(--blue);margin-left:6px;letter-spacing:.06em}
+  .home{margin-left:auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1.5px solid var(--frame);background:var(--white);font-family:var(--px);font-size:18px;color:var(--blue-d);box-shadow:3px 3px 0 rgba(78,127,207,.18)}
+  .home:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(78,127,207,.18)}
+
+  main{position:relative;z-index:1;width:var(--wrap);margin-inline:auto;padding:calc(env(safe-area-inset-top,0px) + var(--hh) + 28px) 0 40px}
+  .sec__head h2{display:inline-block;font-weight:900;font-size:clamp(26px,7vw,36px);line-height:1.3;letter-spacing:.04em}
+  .hl{position:relative;display:inline;padding:.06em .3em;background:linear-gradient(90deg,var(--blue),#6C8FE0);color:#fff;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.6;font-family:var(--wide);font-size:.8em}
+  .ghost{position:relative;display:inline-block}
+  .ghost::before{content:attr(data-t);position:absolute;left:.22em;top:-.36em;z-index:-1;padding:.06em .3em;background:rgba(78,127,207,.45);color:rgba(255,255,255,.8);white-space:nowrap;font-family:var(--wide);font-size:.8em}
+  .sec__ja{display:block;margin-top:6px;font-family:var(--dot);font-size:15px;color:var(--sub);letter-spacing:.1em}
+  .lead{margin-top:14px;font-size:14px;color:var(--sub)}
+  .share{margin-top:12px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1.5px solid var(--frame);background:var(--white);font-family:var(--dot);font-size:13px;color:var(--blue-d);box-shadow:3px 3px 0 rgba(78,127,207,.18)}
+
+  .win{position:relative;margin-top:18px;background:var(--white);border:1.5px solid var(--frame);box-shadow:5px 5px 0 rgba(78,127,207,.18)}
+  .win__bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 6px 0 10px;background:linear-gradient(90deg,#BCD2EE,#E3EDF9);border-bottom:1.5px solid var(--frame);font-family:var(--px);font-size:19px;line-height:1;letter-spacing:.04em;color:var(--blue-d)}
+  .win__bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .win__btns{display:flex;gap:3px}
+  .win__btns i{width:17px;height:15px;display:grid;place-items:center;background:var(--ice);border:1px solid var(--frame);font-style:normal;font-family:var(--px);font-size:14px;line-height:1;color:var(--blue-d)}
+
+
+  /* ゲーム */
+  .gwrap{position:relative;user-select:none;-webkit-user-select:none}
+  .gstage{position:relative;aspect-ratio:360/520;background:var(--ice);overflow:hidden}
+  .gstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:ew-resize}
+  .ghud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1.5px dashed var(--line);background:rgba(238,245,252,.7)}
+  .ghud__s{font-family:var(--px);font-size:22px;line-height:1;color:var(--blue-d);white-space:nowrap}
+  .ghud__s small{font-size:16px;color:var(--sub);margin-left:6px}
+  .ghud__l{display:flex;gap:4px;min-width:60px;justify-content:flex-end}
+  .ghud__l img{width:24px;height:24px;object-fit:contain}
+  .ghud__l img.lost{opacity:.2;filter:grayscale(1)}
+  .gov{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(238,245,252,.84);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);text-align:center}
+  .gov[hidden]{display:none!important}
+  .gov__box{width:min(300px,100%);display:grid;gap:10px;justify-items:center}
+  .gov__ttl{font-family:var(--dot);font-size:22px;letter-spacing:.08em;color:var(--blue-d);line-height:1.4}
+  .gov__tanu{width:84px;height:84px;object-fit:contain}
+  .gov__how{font-size:13px;line-height:1.9;color:var(--sub)}
+  .gov__how span{display:block;white-space:nowrap}
+  .gov__score{font-family:var(--px);font-size:46px;line-height:1;color:var(--blue)}
+  .gov__rank{font-family:var(--dot);font-size:15px;color:var(--ink)}
+  .gov__best{font-family:var(--px);font-size:20px;color:var(--sub)}
+  .gbtn{height:44px;padding:0 26px;background:var(--blue);color:#fff;border-radius:6px;box-shadow:0 4px 0 var(--blue-d);font-family:var(--dot);font-size:15px;letter-spacing:.08em}
+  .gbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-d)}
+  .gbtn--sub{background:var(--white);color:var(--blue-d);border:1.5px solid var(--frame);box-shadow:3px 3px 0 rgba(78,127,207,.18);height:38px;padding:0 16px;font-size:13px}
+  .gbtn--sub:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(78,127,207,.18)}
+  .gov__row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .gbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1.5px dashed var(--line);font-size:11.5px;color:var(--sub)}
+  .gbar button{height:30px;padding:0 10px;border:1.5px solid var(--frame);background:var(--white);font-family:var(--dot);font-size:12px;color:var(--blue-d);white-space:nowrap}
+  .gtips{margin-top:14px;padding:12px 14px;border:1.5px dashed var(--frame);background:rgba(255,255,255,.6);font-size:12.5px;line-height:1.9;color:var(--sub)}
+  .gtips b{font-family:var(--dot);font-weight:400;color:var(--blue-d)}
+  .gtips span{display:block;white-space:nowrap}
+  .credit{margin:18px auto 0;width:fit-content;max-width:min(520px,100%);padding:6px 14px;border:1.5px dashed var(--frame);background:rgba(255,255,255,.6);font-size:11px;line-height:1.7;color:var(--sub);text-align:left}
+  .credit[open]{width:auto}
+  .credit__ttl{font-family:var(--px);font-size:15px;letter-spacing:.12em;color:var(--blue-d);text-align:center;cursor:pointer;list-style:none;padding:2px 0}
+  .credit__ttl::-webkit-details-marker{display:none}
+  .credit__ttl::after{content:" ▼";font-size:11px}
+  .credit[open] .credit__ttl::after{content:" ▲"}
+  .credit ul{list-style:none;margin:4px 0 0;padding:0}
+  .credit a{color:var(--blue-d);text-decoration:underline;text-underline-offset:2px}
+  .foot{position:relative;z-index:1;text-align:center;padding:10px 16px 40px;font-family:var(--px);font-size:18px;color:var(--sub)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header__in">
+    <a class="hbadge" href="./" aria-label="トップへ"><img src="img/chibi.webp" alt="" width="36" height="36"></a>
+    <a class="logo" href="./">星屑もぐ<small>.exe</small></a>
+    <a class="home" href="./">← HOME</a>
+  </div>
+</header>
+
+<main>
+  <div class="sec__head"><h2><span class="ghost sec__en" data-t="TANUKI CATCH"><span class="hl">TANUKI CATCH</span></span><span class="sec__ja">たぬきキャッチ</span></h2></div>
+  <p class="lead">空からふってくる星を、たぬきでキャッチしよう。</p>
+
+  <div class="win gwrap">
+    <div class="win__bar"><span class="t">game.exe</span><span class="win__btns"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="ghud" aria-live="off">
+      <span class="ghud__s"><span id="score">0</span>pt<small id="combo"></small></span>
+      <span class="ghud__l" id="lives" aria-label="のこりライフ"></span>
+    </div>
+    <div class="gstage" id="stage">
+      <canvas id="cv" aria-label="たぬきキャッチのゲーム画面"></canvas>
+      <div class="gov" id="ovStart">
+        <div class="gov__box">
+          <p class="gov__ttl">TANUKI CATCH</p>
+          <img class="gov__tanu" id="startTanu" src="img/tanu-puri.webp" alt="" width="84" height="84">
+          <p class="gov__how"><span>ゆびでよこにうごかして</span><span>星をキャッチ！</span><span>めだまやきは 5pt</span><span>くろい星はよけてね</span></p>
+          <button class="gbtn" id="btnStart" type="button">はじめる</button>
+        </div>
+      </div>
+      <div class="gov" id="ovOver" hidden>
+        <div class="gov__box">
+          <p class="gov__ttl">GAME OVER</p>
+          <p class="gov__score"><span id="finalScore">0</span><small style="font-size:22px">pt</small></p>
+          <p class="gov__rank" id="finalRank"></p>
+          <p class="gov__best" id="finalBest"></p>
+          <div class="gov__row">
+            <button class="gbtn" id="btnRetry" type="button">もういちど</button>
+            <a class="gbtn gbtn--sub" id="btnShare" href="#" target="_blank" rel="noopener" style="display:inline-grid;place-items:center">Xでシェア</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gbar">
+      <span>ベスト: <b id="best">0</b>pt</span>
+      <button id="btnSound" type="button" aria-pressed="true">♪ おと ON</button>
+    </div>
+  </div>
+
+  <div class="gtips">
+    <b>あそびかた</b>
+    <span>・ゆびで たぬきを左右に動かすよ</span>
+    <span>・パソコンは ← → キーでもOK</span>
+    <span>・星を落とすとライフが1つへるよ</span>
+    <span>・くろい星に当たってもへるよ</span>
+    <span>・つづけてキャッチでコンボUP</span>
+  </div>
+  <details class="credit">
+    <summary class="credit__ttl">CREDIT</summary>
+    <ul>
+      <li>たぬきのイラスト / <a href="https://booth.pm/ja/items/4996583" target="_blank" rel="noopener">ササミストリート</a></li>
+      <li>Font: DotGothic16, VT323, Syncopate, Zen Kaku Gothic New / <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li>
+      <li>ホームページ制作 / <a href="https://minatohiro-official.github.io/iroha-minto/" target="_blank" rel="noopener">イロハミント</a>（湊音ヒロ）</li>
+    </ul>
+  </details>
+</main>
+<footer class="foot">星屑もぐ ♡ #もぐもぐくずもち</footer>
+
+<script>
+(function(){
+  'use strict';
+  var W=360, H=520;
+  var TANU=["omekashi","nirami","hasamari","puri","almond","pa","hyoro","maru","uzumari","ne","minaizo","mi","tokai","kagero","hanachochin"];
+  var imgs={};
+  TANU.forEach(function(n){ var im=new Image(); im.src='img/tanu-'+n+'.webp'; imgs[n]=im; });
+
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var elScore=document.getElementById('score'), elCombo=document.getElementById('combo'), elLives=document.getElementById('lives');
+  var ovStart=document.getElementById('ovStart'), ovOver=document.getElementById('ovOver');
+  var elBest=document.getElementById('best'), btnSound=document.getElementById('btnSound');
+  var scale=1;
+
+  function ls(k,v){ try{ if(v===undefined){ var s=localStorage.getItem(k); return s?JSON.parse(s):null; } localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+  var best=ls('mogu_catch_best')||0; elBest.textContent=best;
+  var soundOn=ls('mogu_catch_sound'); if(soundOn===null) soundOn=true;
+  function paintSoundBtn(){ btnSound.textContent=soundOn?'♪ おと ON':'♪ おと OFF'; btnSound.setAttribute('aria-pressed',String(soundOn)); }
+  paintSoundBtn();
+
+  /* ---- おと（ブラウザの音源でつくる、かんたんな効果音） ---- */
+  var ac=null;
+  function audio(){ if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=false; } } if(ac&&ac.state==='suspended') ac.resume(); return ac; }
+  function tone(f1,f2,dur,type,vol,delay){
+    if(!soundOn) return; var a=audio(); if(!a) return;
+    var t=a.currentTime+(delay||0), o=a.createOscillator(), g=a.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f1,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.02);
+  }
+  var SE={
+    star:function(c){ var k=Math.min(c,12); tone(700+k*40,1100+k*50,.12,'triangle',.12); },
+    egg:function(){ [660,880,1100,1320].forEach(function(f,i){ tone(f,f*1.02,.14,'square',.07,i*.06); }); },
+    hit:function(){ tone(220,90,.28,'sawtooth',.1); },
+    miss:function(){ tone(300,180,.18,'triangle',.1); },
+    over:function(){ [523,440,370,294].forEach(function(f,i){ tone(f,f*.97,.22,'triangle',.12,i*.16); }); }
+  };
+
+  /* ---- ゲームの状態 ---- */
+  var S={run:false,t:0,score:0,lives:3,combo:0,items:[],parts:[],px:W/2,tx:W/2,spawn:0,tanu:'puri',shake:0,over:false};
+  var bgStars=[]; for(var i=0;i<40;i++) bgStars.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.4,p:Math.random()*6.28});
+
+  var EGG=new Path2D('M20 4c6 0 8 4 12 5s6 6 4 11 1 9-3 12-9 4-13 3-9 0-12-4-4-8-3-12 2-9 6-11 3-4 9-4z');
+
+  function paintLives(){
+    var h='';
+    for(var i=0;i<3;i++) h+='<img src="img/tanu-'+S.tanu+'.webp" alt="" class="'+(i<S.lives?'':'lost')+'">';
+    elLives.innerHTML=h;
+  }
+  function paintHud(){
+    elScore.textContent=S.score;
+    elCombo.textContent=S.combo>=3?(S.combo+' COMBO'):'';
+  }
+
+  function resize(){
+    var r=cv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,3);
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr);
+    scale=cv.width/W;
+  }
+  window.addEventListener('resize',resize);
+
+  function reset(){
+    S.t=0; S.score=0; S.lives=3; S.combo=0; S.items=[]; S.parts=[]; S.px=W/2; S.tx=W/2; S.spawn=.6; S.shake=0; S.over=false;
+    S.tanu=TANU[Math.floor(Math.random()*TANU.length)];
+    paintLives(); paintHud();
+  }
+
+  function startGame(){
+    audio();
+    if(S._paused){
+      S._paused=false; document.querySelector('#ovStart .gov__ttl').textContent='TANUKI CATCH'; document.getElementById('btnStart').textContent='はじめる';
+      ovStart.hidden=true; S.run=true; last=0; return;
+    }
+    reset();
+    ovStart.hidden=true; ovOver.hidden=true; S.run=true; last=0;
+  }
+
+  function addParts(x,y,col,n){
+    for(var i=0;i<n;i++){ var a=Math.random()*6.28, v=40+Math.random()*90; S.parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:.5+Math.random()*.3,c:col}); }
+  }
+
+  function spawn(){
+    var d=Math.min(S.t/90,1);              // 90びょうかけて むずかしくなる
+    var r=Math.random(), type='star';
+    var pHaz=.12+.14*d, pEgg=.06;
+    if(r<pHaz) type='dark'; else if(r<pHaz+pEgg) type='egg';
+    var rad=type==='egg'?19:15;
+    S.items.push({type:type,x:rad+Math.random()*(W-rad*2),y:-rad,vy:(130+190*d)*(.9+Math.random()*.25),rad:rad,rot:Math.random()*6.28,vr:(Math.random()-.5)*3});
+    S.spawn=(.95-.55*d)*(.8+Math.random()*.4);
+  }
+
+  function loseLife(){
+    S.lives--; S.combo=0; S.shake=.25; paintLives(); paintHud();
+    if(S.lives<=0) gameOver();
+  }
+
+  function rankOf(sc){
+    if(sc>=150) return 'ほしくずマスター';
+    if(sc>=100) return 'たぬき星守（ほしもり）';
+    if(sc>=60) return '星あつめ名人';
+    if(sc>=30) return '星ひろい見習い';
+    if(sc>=10) return 'ひよっこ星ひろい';
+    return 'はじめの一歩';
+  }
+
+  function gameOver(){
+    S.run=false; S.over=true; SE.over();
+    var isBest=S.score>best;
+    if(isBest){ best=S.score; ls('mogu_catch_best',best); elBest.textContent=best; }
+    document.getElementById('finalScore').textContent=S.score;
+    document.getElementById('finalRank').textContent=rankOf(S.score);
+    document.getElementById('finalBest').textContent=isBest&&S.score>0?'ベストこうしん！':('ベスト '+best+'pt');
+    var txt='星屑もぐ たぬきキャッチで '+S.score+'pt とったよ！ #もぐもぐくずもち';
+    document.getElementById('btnShare').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://hoshikuzu-mogu.github.io/game.html');
+    setTimeout(function(){ ovOver.hidden=false; },500);
+  }
+
+  var TY=H-58, TW=62;   // たぬきの位置とはば
+  function update(dt){
+    S.t+=dt;
+    S.px+=(S.tx-S.px)*Math.min(1,dt*18);
+    S.spawn-=dt; if(S.spawn<=0) spawn();
+    for(var i=S.items.length-1;i>=0;i--){
+      var it=S.items[i]; it.y+=it.vy*dt; it.rot+=it.vr*dt;
+      var dx=Math.abs(it.x-S.px);
+      if(it.y+it.rad*.6>=TY-TW*.3 && it.y<TY+24 && dx<TW*.5+it.rad*.4){
+        S.items.splice(i,1);
+        if(it.type==='dark'){ SE.hit(); addParts(it.x,it.y,'#3a3f66',10); loseLife(); }
+        else if(it.type==='egg'){ SE.egg(); S.combo++; S.score+=5; addParts(it.x,it.y,'#FFC83D',14); paintHud(); }
+        else { S.combo++; S.score+=1+Math.floor(S.combo/10); SE.star(S.combo); addParts(it.x,it.y,'#FFE08A',8); paintHud(); }
+        continue;
+      }
+      if(it.y-it.rad>H){
+        S.items.splice(i,1);
+        if(it.type==='star'){ SE.miss(); loseLife(); }
+        if(!S.run) break;
+      }
+    }
+    for(var j=S.parts.length-1;j>=0;j--){
+      var p=S.parts[j]; p.life-=dt; if(p.life<=0){ S.parts.splice(j,1); continue; }
+      p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=260*dt;
+    }
+    if(S.shake>0) S.shake-=dt;
+  }
+
+  function starPath(c,r){
+    c.beginPath();
+    for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.48:r; c[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr); }
+    c.closePath();
+  }
+
+  function draw(now){
+    ctx.setTransform(scale,0,0,scale,0,0);
+    var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#CFE0F3'); g.addColorStop(.6,'#E3EDF9'); g.addColorStop(1,'#F6E3EE');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    var tt=now/1000;
+    bgStars.forEach(function(s){ ctx.globalAlpha=.35+.35*Math.sin(tt*1.5+s.p); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.28); ctx.fill(); });
+    ctx.globalAlpha=1;
+    if(S.shake>0) ctx.translate((Math.random()-.5)*6,(Math.random()-.5)*6);
+
+    S.items.forEach(function(it){
+      ctx.save(); ctx.translate(it.x,it.y);
+      if(it.type==='egg'){
+        var k=it.rad*2/40; ctx.rotate(Math.sin(it.rot)*.25); ctx.scale(k,k); ctx.translate(-20,-20);
+        ctx.fillStyle='#FFFDF6'; ctx.strokeStyle='#B9CBE6'; ctx.lineWidth=1.4; ctx.fill(EGG); ctx.stroke(EGG);
+        ctx.fillStyle='#FFC83D'; ctx.beginPath(); ctx.arc(20,20,7.2,0,6.28); ctx.fill();
+        ctx.fillStyle='#FFF0B8'; ctx.beginPath(); ctx.arc(17.6,17.6,2.2,0,6.28); ctx.fill();
+      } else {
+        ctx.rotate(it.rot); starPath(ctx,it.rad); ctx.lineJoin='round';
+        if(it.type==='dark'){ ctx.fillStyle='#3a3f66'; ctx.strokeStyle='#8D9AB8'; }
+        else { ctx.fillStyle='#FFE08A'; ctx.strokeStyle='#F2B94B'; }
+        ctx.lineWidth=2; ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    var im=imgs[S.tanu];
+    if(im&&im.complete&&im.naturalWidth){ ctx.drawImage(im,S.px-TW/2,TY-TW/2-4,TW,TW); }
+    S.parts.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.life*2); ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,2.6,0,6.28); ctx.fill(); });
+    ctx.globalAlpha=1;
+  }
+
+  var last=0;
+  function loop(now){
+    if(S.run){
+      if(!last) last=now;
+      var dt=Math.min((now-last)/1000,.05); last=now;
+      update(dt);
+    } else last=0;
+    draw(now);
+    requestAnimationFrame(loop);
+  }
+
+  /* ---- そうさ ---- */
+  function setX(clientX){ var r=cv.getBoundingClientRect(); S.tx=Math.max(TW/2,Math.min(W-TW/2,(clientX-r.left)/r.width*W)); }
+  cv.addEventListener('pointerdown',function(e){ setX(e.clientX); try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
+  cv.addEventListener('pointermove',function(e){ setX(e.clientX); });
+  var keys={};
+  window.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ keys[e.key]=1; e.preventDefault(); }
+    if((e.key==='Enter'||e.key===' ')&&!S.run&&(document.activeElement===document.body)){ e.preventDefault(); startGame(); }
+  });
+  window.addEventListener('keyup',function(e){ delete keys[e.key]; });
+  setInterval(function(){ if(!S.run) return; if(keys.ArrowLeft) S.tx=Math.max(TW/2,S.tx-26); if(keys.ArrowRight) S.tx=Math.min(W-TW/2,S.tx+26); },16);
+
+  document.getElementById('btnStart').addEventListener('click',startGame);
+  document.getElementById('btnRetry').addEventListener('click',startGame);
+  btnSound.addEventListener('click',function(){ soundOn=!soundOn; ls('mogu_catch_sound',soundOn); paintSoundBtn(); if(soundOn){ audio(); tone(880,1320,.1,'triangle',.1); } });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden&&S.run){ S.run=false; ovStart.hidden=false; document.querySelector('#ovStart .gov__ttl').textContent='PAUSE'; document.getElementById('btnStart').textContent='つづきから'; S._paused=true; } });
+  S.tanu='puri'; paintLives();
+  var st=document.getElementById('startTanu'); var pick=TANU[Math.floor(Math.random()*TANU.length)]; st.src='img/tanu-'+pick+'.webp';
+  resize(); requestAnimationFrame(loop);
+  if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
