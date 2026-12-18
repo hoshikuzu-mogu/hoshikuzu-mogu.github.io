@@ -6,7 +6,7 @@
 <title>もぐキャッチ｜星屑もぐ公式サイト</title>
 <meta name="description" content="星屑もぐのミニゲーム。もぐちゃんを動かして、空から降るたぬきと天使アイテムをキャッチ！">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218180000">
+<meta name="build" content="20261218183000">
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星屑もぐ 公式サイト">
@@ -224,6 +224,7 @@
     <summary class="credit__ttl">CREDIT</summary>
     <ul>
       <li>たぬきのイラスト / <a href="https://booth.pm/ja/items/4996583" target="_blank" rel="noopener">ササミストリート</a></li>
+      <li>効果音 / <a href="https://taira-komori.net/" target="_blank" rel="noopener">効果音で遊ぼう！（小森平）</a></li>
       <li>Font: DotGothic16, VT323, Syncopate, Zen Kaku Gothic New / <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li>
       <li>ホームページ制作 / <a href="https://minatohiro-official.github.io/iroha-minto/" target="_blank" rel="noopener">イロハミント</a>（湊音ヒロ）</li>
     </ul>
@@ -265,13 +266,26 @@
     g.gain.setValueAtTime(vol||.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.02);
   }
+  // 効果音（小森平「効果音で遊ぼう！」）: 読み込めなかったときは、これまでの電子音で鳴る
+  var BUF={};
+  function loadSE(){
+    var a=audio(); if(!a||loadSE.done) return; loadSE.done=true;
+    ['drop','merge0','big','over'].forEach(function(n){
+      fetch('se/'+n+'.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(ok,ng){ a.decodeAudioData(ab,ok,ng); }); }).then(function(b){ BUF[n]=b; }).catch(function(){});
+    });
+  }
+  function play(n,rate,vol){
+    if(!soundOn||!BUF[n]) return false; var a=audio(); if(!a) return false;
+    var src=a.createBufferSource(), g=a.createGain(); src.buffer=BUF[n]; src.playbackRate.value=rate||1; g.gain.value=vol||.5;
+    src.connect(g); g.connect(a.destination); src.start(); return true;
+  }
   var SE={
-    tanu:function(c){ var k=Math.min(c,12); tone(700+k*40,1100+k*50,.12,'triangle',.12); },
-    angel:function(){ [880,1175,1568].forEach(function(f,i){ tone(f,f*1.01,.16,'sine',.1,i*.05); }); },
-    egg:function(){ [660,880,1100,1320].forEach(function(f,i){ tone(f,f*1.02,.14,'square',.07,i*.06); }); },
+    tanu:function(c){ var k=Math.min(c,12); if(play('drop',1+k*.035,.5)) return; tone(700+k*40,1100+k*50,.12,'triangle',.12); },
+    angel:function(){ if(play('merge0',1.15,.45)) return; [880,1175,1568].forEach(function(f,i){ tone(f,f*1.01,.16,'sine',.1,i*.05); }); },
+    egg:function(){ if(play('big',1,.5)) return; [660,880,1100,1320].forEach(function(f,i){ tone(f,f*1.02,.14,'square',.07,i*.06); }); },
     hit:function(){ tone(220,90,.28,'sawtooth',.1); },
     miss:function(){ tone(300,180,.18,'triangle',.1); },
-    over:function(){ [523,440,370,294].forEach(function(f,i){ tone(f,f*.97,.22,'triangle',.12,i*.16); }); }
+    over:function(){ if(play('over',1,.5)) return; [523,440,370,294].forEach(function(f,i){ tone(f,f*.97,.22,'triangle',.12,i*.16); }); }
   };
 
 
@@ -335,7 +349,7 @@
     paintLives(); paintHud();
   }
   function startGame(){
-    audio();
+    audio(); loadSE();
     if(S._paused){
       S._paused=false; document.querySelector('#ovStart .gov__ttl').textContent='MOGU CATCH'; document.getElementById('btnStart').textContent='はじめる';
       ovStart.hidden=true; S.run=true; last=0; return;
