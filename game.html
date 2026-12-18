@@ -6,7 +6,7 @@
 <title>もぐキャッチ｜星屑もぐ公式サイト</title>
 <meta name="description" content="星屑もぐのミニゲーム。もぐちゃんを動かして、空から降るたぬきと天使アイテムをキャッチ！">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218173000">
+<meta name="build" content="20261218180000">
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星屑もぐ 公式サイト">
@@ -148,7 +148,7 @@
   <div class="header__in">
     <a class="hbadge" href="./" aria-label="トップへ"><img src="img/chibi.webp" alt="" width="36" height="36"></a>
     <a class="logo" href="./">星屑もぐ<small>.exe</small></a>
-    <a class="home" href="./">← HOME</a>
+    <a class="home" href="./" id="backLink">← もどる</a>
   </div>
 </header>
 
@@ -502,6 +502,10 @@
   btnSound.addEventListener('click',function(){ soundOn=!soundOn; ls('mogu_catch_sound',soundOn); paintSoundBtn(); if(soundOn){ audio(); tone(880,1320,.1,'triangle',.1); } });
   document.addEventListener('visibilitychange',function(){ if(document.hidden&&S.run){ S.run=false; ovStart.hidden=false; document.querySelector('#ovStart .gov__ttl').textContent='PAUSE'; document.getElementById('btnStart').textContent='つづきから'; S._paused=true; } });
 
+  // 「もどる」: HPから来たときは、押した場所（メニュー）に戻る
+  document.getElementById('backLink').addEventListener('click',function(e){
+    var ref=document.referrer||''; if(ref&&ref.indexOf(location.origin)===0&&history.length>1){ e.preventDefault(); history.back(); }
+  });
   paintLives(); resize(); requestAnimationFrame(loop);
   if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 })();

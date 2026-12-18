@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/">
 <meta name="description" content="Mirrativ配信者・星屑もぐの公式サイト。朝6時と夜22時に配信中。歌のリクエスト、匿名のおてがみ、もぐみくじもあるよ。">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218153000">
+<meta name="build" content="20261218180000">
 <link rel="preload" as="image" href="img/tanu.webp" type="image/webp">
 <link rel="preload" as="image" href="img/wing-glow.webp" type="image/webp">
 <link rel="preload" as="image" href="img/wing-glow-l.webp" type="image/webp">
@@ -1556,6 +1556,16 @@ window.TANU=["omekashi", "nirami", "hasamari", "puri", "almond", "pa", "hyoro", 
     btn.addEventListener('click',function(){ set(btn.getAttribute('aria-expanded')!=='true'); });
     menu.addEventListener('click',function(e){ if(e.target.closest('a')||e.target===menu||e.target.classList.contains('menu__in')) set(false); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+    // game.html から戻ってきたとき、押したところ（メニュー／アイコン）に戻す
+    document.querySelectorAll('a[href="game.html"]').forEach(function(l){ l.addEventListener('click',function(){
+      try{ sessionStorage.setItem('mogu_game_back', l.closest('#menu')?'menu':('y:'+Math.round(scrollY))); }catch(_){}
+    }); });
+    function restore(){
+      var v=null; try{ v=sessionStorage.getItem('mogu_game_back'); sessionStorage.removeItem('mogu_game_back'); }catch(_){}
+      if(!v) return;
+      if(v==='menu') set(true); else if(v.indexOf('y:')===0) setTimeout(function(){ window.scrollTo(0,+v.slice(2)||0); },60);
+    }
+    restore(); window.addEventListener('pageshow',function(e){ if(e.persisted) restore(); });
   })();
 
   // ---- いちばん上へ ----
