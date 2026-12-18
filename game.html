@@ -6,7 +6,7 @@
 <title>もぐキャッチ｜星屑もぐ公式サイト</title>
 <meta name="description" content="星屑もぐのミニゲーム。もぐちゃんを動かして、空から降るたぬきと天使アイテムをキャッチ！">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218134000">
+<meta name="build" content="20261218141000">
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星屑もぐ 公式サイト">
@@ -97,6 +97,7 @@
   .gov__box{width:min(300px,100%);display:grid;gap:10px;justify-items:center}
   .gov__ttl{font-family:var(--dot);font-size:22px;letter-spacing:.08em;color:var(--blue-d);line-height:1.4}
   .gov__tanu{width:84px;height:86px;object-fit:contain}
+  .gov__err{width:76px;height:auto;outline:3px solid #E5486B;outline-offset:2px;box-shadow:0 0 14px rgba(229,72,107,.7)}
   .gov__how{font-size:13px;line-height:1.9;color:var(--sub)}
   .gov__how span{display:block;white-space:nowrap}
   .gov__score{font-family:var(--px);font-size:46px;line-height:1;color:var(--blue)}
@@ -149,7 +150,8 @@
         <div class="gov__box">
           <p class="gov__ttl">MOGU CATCH</p>
           <img class="gov__tanu" id="startTanu" src="img/chibi.webp" alt="" width="84" height="86">
-          <p class="gov__how"><span>ゆびでもぐを動かして</span><span>たぬきをキャッチ！</span><span>天使アイテムは 3pt</span><span>めだまやきは 5pt</span><span>ERRORはよけてね</span></p>
+          <p class="gov__how"><span>ゆびでもぐを動かして</span><span>たぬきをキャッチ！</span><span>天使アイテムは 3pt</span><span>めだまやきは 5pt</span><span>この ERROR 窓はよけてね</span></p>
+          <img class="gov__err" src="img/err-1.webp" alt="" width="72" height="47">
           <button class="gbtn" id="btnStart" type="button">はじめる</button>
         </div>
       </div>
@@ -177,7 +179,7 @@
     <span>・ゆびで もぐちゃんを左右に動かすよ</span>
     <span>・パソコンは ← → キーでもOK</span>
     <span>・たぬきを落とすとライフが1つへるよ</span>
-    <span>・ERRORに当たってもへるよ</span>
+    <span>・赤く光るERROR窓に当たってもへるよ</span>
     <span>・天使の輪とはねは落としてもOK</span>
   </div>
   <details class="credit">
@@ -200,7 +202,7 @@
   var imgs={};
   function load(k,src){ var im=new Image(); im.src=src; imgs[k]=im; return im; }
   TANU.forEach(function(n){ load('t_'+n,'img/tanu-'+n+'.webp'); });
-  load('mogu','img/chibi.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp'); load('err','img/errs-1.webp');
+  load('mogu','img/chibi.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp'); load('err','img/err-1.webp');
 
   var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
   var elScore=document.getElementById('score'), elCombo=document.getElementById('combo'), elLives=document.getElementById('lives');
@@ -253,7 +255,7 @@
   window.addEventListener('resize',resize);
 
   function reset(){
-    S.t=0; S.score=0; S.lives=3; S.combo=0; S.items=[]; S.parts=[]; S.px=W/2; S.tx=W/2; S.spawn=.6; S.shake=0; S.over=false;
+    S.t=0; S.score=0; S.lives=3; S.combo=0; S.items=[]; S.parts=[]; S.px=W/2; S.tx=W/2; S.spawn=.6; S.shake=0; S.flash=0; S.over=false;
     paintLives(); paintHud();
   }
   function startGame(){
@@ -272,7 +274,7 @@
   function spawn(){
     var d=Math.min(S.t/90,1);
     var r=Math.random(), pErr=.12+.12*d, pEgg=.05, pAng=.11, it;
-    if(r<pErr) it={type:'err',w:58,h:40};
+    if(r<pErr) it={type:'err',w:78,h:51};
     else if(r<pErr+pEgg) it={type:'egg',w:38,h:38};
     else if(r<pErr+pEgg+pAng) it=Math.random()<.5?{type:'halo',w:50,h:37}:{type:'wing',w:46,h:40};
     else it={type:'tanu',img:'t_'+TANU[Math.floor(Math.random()*TANU.length)],w:42,h:42};
@@ -316,7 +318,7 @@
       var bot=it.y+it.h*.35;
       if(bot>=CATCH_Y && it.y<H-20 && Math.abs(it.x-S.px)<CATCH_HW+it.w*.3){
         S.items.splice(i,1);
-        if(it.type==='err'){ SE.hit(); addParts(it.x,it.y,'#8D9AB8',10); loseLife(); }
+        if(it.type==='err'){ S.flash=.3; SE.hit(); addParts(it.x,it.y,'#8D9AB8',10); loseLife(); }
         else if(it.type==='egg'){ SE.egg(); S.combo++; S.score+=5; addParts(it.x,it.y,'#FFC83D',14); paintHud(); }
         else if(it.type==='halo'||it.type==='wing'){ SE.angel(); S.combo++; S.score+=3; addParts(it.x,it.y,'#FFFFFF',12); paintHud(); }
         else { S.combo++; S.score+=1+Math.floor(S.combo/10); SE.tanu(S.combo); addParts(it.x,it.y,'#FFE08A',8); paintHud(); }
@@ -332,6 +334,7 @@
       p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=260*dt;
     }
     if(S.shake>0) S.shake-=dt;
+    if(S.flash>0) S.flash-=dt;
   }
   function pic(key,x,y,w,h){ var im=imgs[key]; if(im&&im.complete&&im.naturalWidth) ctx.drawImage(im,x-w/2,y-h/2,w,h); }
 
@@ -353,8 +356,10 @@
         ctx.fillStyle='#FFF0B8'; ctx.beginPath(); ctx.arc(17.6,17.6,2.2,0,6.28); ctx.fill();
       } else {
         if(it.type==='halo'||it.type==='wing'){ ctx.shadowColor='rgba(78,127,207,.55)'; ctx.shadowBlur=6; }
+        if(it.type==='err'){ ctx.shadowColor='rgba(229,72,107,'+(.65+.3*Math.sin(tt*8))+')'; ctx.shadowBlur=22; }
         var key=it.type==='tanu'?it.img:it.type;
         var im=imgs[key]; if(im&&im.complete&&im.naturalWidth) ctx.drawImage(im,-it.w/2,-it.h/2,it.w,it.h);
+        if(it.type==='err'){ ctx.shadowBlur=0; ctx.strokeStyle='#E5486B'; ctx.lineWidth=3; ctx.strokeRect(-it.w/2-2,-it.h/2-2,it.w+4,it.h+4); }
       }
       ctx.restore();
     });
@@ -362,6 +367,7 @@
     pic('mogu',S.px,MTOP+MH/2,MW,MH);
     S.parts.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.life*2); ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,2.6,0,6.28); ctx.fill(); });
     ctx.globalAlpha=1;
+    if(S.flash>0){ ctx.fillStyle='rgba(229,72,107,'+(S.flash/.3*.3)+')'; ctx.fillRect(-10,-10,W+20,H+20); }
   }
 
   var last=0;
