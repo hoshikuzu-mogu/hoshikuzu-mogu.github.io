@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>たぬきキャッチ｜星屑もぐ公式サイト</title>
-<meta name="description" content="星屑もぐのミニゲーム。空から降る星をたぬきでキャッチ！目玉焼きはボーナス、くろい星はよけてね。">
+<title>もぐキャッチ｜星屑もぐ公式サイト</title>
+<meta name="description" content="星屑もぐのミニゲーム。もぐちゃんを動かして、空から降るたぬきと天使アイテムをキャッチ！">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218130500">
+<meta name="build" content="20261218132000">
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星屑もぐ 公式サイト">
-<meta property="og:title" content="たぬきキャッチ｜星屑もぐ">
-<meta property="og:description" content="空から降る星をたぬきでキャッチ！目玉焼きはボーナスだよ ♡">
+<meta property="og:title" content="もぐキャッチ｜星屑もぐ">
+<meta property="og:description" content="もぐちゃんで、降ってくるたぬきと天使アイテムをキャッチ！ ♡">
 <meta property="og:url" content="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:image" content="https://hoshikuzu-mogu.github.io/img/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -90,13 +90,13 @@
   .ghud__s{font-family:var(--px);font-size:22px;line-height:1;color:var(--blue-d);white-space:nowrap}
   .ghud__s small{font-size:16px;color:var(--sub);margin-left:6px}
   .ghud__l{display:flex;gap:4px;min-width:60px;justify-content:flex-end}
-  .ghud__l img{width:24px;height:24px;object-fit:contain}
+  .ghud__l img{width:30px;height:22px;object-fit:contain;filter:drop-shadow(0 0 2px rgba(78,127,207,.7))}
   .ghud__l img.lost{opacity:.2;filter:grayscale(1)}
   .gov{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:16px;background:rgba(238,245,252,.84);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);text-align:center}
   .gov[hidden]{display:none!important}
   .gov__box{width:min(300px,100%);display:grid;gap:10px;justify-items:center}
   .gov__ttl{font-family:var(--dot);font-size:22px;letter-spacing:.08em;color:var(--blue-d);line-height:1.4}
-  .gov__tanu{width:84px;height:84px;object-fit:contain}
+  .gov__tanu{width:84px;height:86px;object-fit:contain}
   .gov__how{font-size:13px;line-height:1.9;color:var(--sub)}
   .gov__how span{display:block;white-space:nowrap}
   .gov__score{font-family:var(--px);font-size:46px;line-height:1;color:var(--blue)}
@@ -134,8 +134,8 @@
 </header>
 
 <main>
-  <div class="sec__head"><h2><span class="ghost sec__en" data-t="TANUKI CATCH"><span class="hl">TANUKI CATCH</span></span><span class="sec__ja">たぬきキャッチ</span></h2></div>
-  <p class="lead">空からふってくる星を、たぬきでキャッチしよう。</p>
+  <div class="sec__head"><h2><span class="ghost sec__en" data-t="MOGU CATCH"><span class="hl">MOGU CATCH</span></span><span class="sec__ja">もぐキャッチ</span></h2></div>
+  <p class="lead">もぐちゃんで、たぬきと天使をキャッチ！</p>
 
   <div class="win gwrap">
     <div class="win__bar"><span class="t">game.exe</span><span class="win__btns"><i>_</i><i>□</i><i>×</i></span></div>
@@ -144,12 +144,12 @@
       <span class="ghud__l" id="lives" aria-label="のこりライフ"></span>
     </div>
     <div class="gstage" id="stage">
-      <canvas id="cv" aria-label="たぬきキャッチのゲーム画面"></canvas>
+      <canvas id="cv" aria-label="もぐキャッチのゲーム画面"></canvas>
       <div class="gov" id="ovStart">
         <div class="gov__box">
-          <p class="gov__ttl">TANUKI CATCH</p>
-          <img class="gov__tanu" id="startTanu" src="img/tanu-puri.webp" alt="" width="84" height="84">
-          <p class="gov__how"><span>ゆびでよこにうごかして</span><span>星をキャッチ！</span><span>めだまやきは 5pt</span><span>くろい星はよけてね</span></p>
+          <p class="gov__ttl">MOGU CATCH</p>
+          <img class="gov__tanu" id="startTanu" src="img/chibi.webp" alt="" width="84" height="86">
+          <p class="gov__how"><span>ゆびでもぐを動かして</span><span>たぬきをキャッチ！</span><span>天使アイテムは 3pt</span><span>めだまやきは 5pt</span><span>ERRORはよけてね</span></p>
           <button class="gbtn" id="btnStart" type="button">はじめる</button>
         </div>
       </div>
@@ -174,11 +174,11 @@
 
   <div class="gtips">
     <b>あそびかた</b>
-    <span>・ゆびで たぬきを左右に動かすよ</span>
+    <span>・ゆびで もぐちゃんを左右に動かすよ</span>
     <span>・パソコンは ← → キーでもOK</span>
-    <span>・星を落とすとライフが1つへるよ</span>
-    <span>・くろい星に当たってもへるよ</span>
-    <span>・つづけてキャッチでコンボUP</span>
+    <span>・たぬきを落とすとライフが1つへるよ</span>
+    <span>・ERRORに当たってもへるよ</span>
+    <span>・天使の輪とはねは落としてもOK</span>
   </div>
   <details class="credit">
     <summary class="credit__ttl">CREDIT</summary>
@@ -197,7 +197,9 @@
   var W=360, H=520;
   var TANU=["omekashi","nirami","hasamari","puri","almond","pa","hyoro","maru","uzumari","ne","minaizo","mi","tokai","kagero","hanachochin"];
   var imgs={};
-  TANU.forEach(function(n){ var im=new Image(); im.src='img/tanu-'+n+'.webp'; imgs[n]=im; });
+  function load(k,src){ var im=new Image(); im.src=src; imgs[k]=im; return im; }
+  TANU.forEach(function(n){ load('t_'+n,'img/tanu-'+n+'.webp'); });
+  load('mogu','img/chibi.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp'); load('err','img/errs-1.webp');
 
   var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
   var elScore=document.getElementById('score'), elCombo=document.getElementById('combo'), elLives=document.getElementById('lives');
@@ -222,7 +224,8 @@
     o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+.02);
   }
   var SE={
-    star:function(c){ var k=Math.min(c,12); tone(700+k*40,1100+k*50,.12,'triangle',.12); },
+    tanu:function(c){ var k=Math.min(c,12); tone(700+k*40,1100+k*50,.12,'triangle',.12); },
+    angel:function(){ [880,1175,1568].forEach(function(f,i){ tone(f,f*1.01,.16,'sine',.1,i*.05); }); },
     egg:function(){ [660,880,1100,1320].forEach(function(f,i){ tone(f,f*1.02,.14,'square',.07,i*.06); }); },
     hit:function(){ tone(220,90,.28,'sawtooth',.1); },
     miss:function(){ tone(300,180,.18,'triangle',.1); },
@@ -230,20 +233,16 @@
   };
 
   /* ---- ゲームの状態 ---- */
-  var S={run:false,t:0,score:0,lives:3,combo:0,items:[],parts:[],px:W/2,tx:W/2,spawn:0,tanu:'puri',shake:0,over:false};
+  var S={run:false,t:0,score:0,lives:3,combo:0,items:[],parts:[],px:W/2,tx:W/2,spawn:0,shake:0,over:false};
   var bgStars=[]; for(var i=0;i<40;i++) bgStars.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.4,p:Math.random()*6.28});
-
   var EGG=new Path2D('M20 4c6 0 8 4 12 5s6 6 4 11 1 9-3 12-9 4-13 3-9 0-12-4-4-8-3-12 2-9 6-11 3-4 9-4z');
 
   function paintLives(){
     var h='';
-    for(var i=0;i<3;i++) h+='<img src="img/tanu-'+S.tanu+'.webp" alt="" class="'+(i<S.lives?'':'lost')+'">';
+    for(var i=0;i<3;i++) h+='<img src="img/halo-drip.webp" alt="" class="'+(i<S.lives?'':'lost')+'">';
     elLives.innerHTML=h;
   }
-  function paintHud(){
-    elScore.textContent=S.score;
-    elCombo.textContent=S.combo>=3?(S.combo+' COMBO'):'';
-  }
+  function paintHud(){ elScore.textContent=S.score; elCombo.textContent=S.combo>=3?(S.combo+' COMBO'):''; }
 
   function resize(){
     var r=cv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,3);
@@ -254,48 +253,45 @@
 
   function reset(){
     S.t=0; S.score=0; S.lives=3; S.combo=0; S.items=[]; S.parts=[]; S.px=W/2; S.tx=W/2; S.spawn=.6; S.shake=0; S.over=false;
-    S.tanu=TANU[Math.floor(Math.random()*TANU.length)];
     paintLives(); paintHud();
   }
-
   function startGame(){
     audio();
     if(S._paused){
-      S._paused=false; document.querySelector('#ovStart .gov__ttl').textContent='TANUKI CATCH'; document.getElementById('btnStart').textContent='はじめる';
+      S._paused=false; document.querySelector('#ovStart .gov__ttl').textContent='MOGU CATCH'; document.getElementById('btnStart').textContent='はじめる';
       ovStart.hidden=true; S.run=true; last=0; return;
     }
-    reset();
-    ovStart.hidden=true; ovOver.hidden=true; S.run=true; last=0;
+    reset(); ovStart.hidden=true; ovOver.hidden=true; S.run=true; last=0;
   }
-
   function addParts(x,y,col,n){
     for(var i=0;i<n;i++){ var a=Math.random()*6.28, v=40+Math.random()*90; S.parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:.5+Math.random()*.3,c:col}); }
   }
 
+  /* 降ってくるもの: たぬき(ふつう) / 天使アイテム(ボーナス) / めだまやき(5pt) / ERROR(よける) */
   function spawn(){
-    var d=Math.min(S.t/90,1);              // 90びょうかけて むずかしくなる
-    var r=Math.random(), type='star';
-    var pHaz=.12+.14*d, pEgg=.06;
-    if(r<pHaz) type='dark'; else if(r<pHaz+pEgg) type='egg';
-    var rad=type==='egg'?19:15;
-    S.items.push({type:type,x:rad+Math.random()*(W-rad*2),y:-rad,vy:(130+190*d)*(.9+Math.random()*.25),rad:rad,rot:Math.random()*6.28,vr:(Math.random()-.5)*3});
+    var d=Math.min(S.t/90,1);
+    var r=Math.random(), pErr=.12+.12*d, pEgg=.05, pAng=.11, it;
+    if(r<pErr) it={type:'err',w:58,h:40};
+    else if(r<pErr+pEgg) it={type:'egg',w:38,h:38};
+    else if(r<pErr+pEgg+pAng) it=Math.random()<.5?{type:'halo',w:50,h:37}:{type:'wing',w:46,h:40};
+    else it={type:'tanu',img:'t_'+TANU[Math.floor(Math.random()*TANU.length)],w:42,h:42};
+    var half=it.w/2;
+    it.x=half+Math.random()*(W-half*2); it.y=-it.h; it.vy=(130+190*d)*(.9+Math.random()*.25);
+    it.ph=Math.random()*6.28; S.items.push(it);
     S.spawn=(.95-.55*d)*(.8+Math.random()*.4);
   }
-
   function loseLife(){
     S.lives--; S.combo=0; S.shake=.25; paintLives(); paintHud();
     if(S.lives<=0) gameOver();
   }
-
   function rankOf(sc){
     if(sc>=150) return 'ほしくずマスター';
-    if(sc>=100) return 'たぬき星守（ほしもり）';
-    if(sc>=60) return '星あつめ名人';
-    if(sc>=30) return '星ひろい見習い';
-    if(sc>=10) return 'ひよっこ星ひろい';
+    if(sc>=100) return 'てんし級のキャッチ力';
+    if(sc>=60) return 'たぬきあつめ名人';
+    if(sc>=30) return 'たぬき拾い見習い';
+    if(sc>=10) return 'ひよっこキャッチャー';
     return 'はじめの一歩';
   }
-
   function gameOver(){
     S.run=false; S.over=true; SE.over();
     var isBest=S.score>best;
@@ -303,30 +299,31 @@
     document.getElementById('finalScore').textContent=S.score;
     document.getElementById('finalRank').textContent=rankOf(S.score);
     document.getElementById('finalBest').textContent=isBest&&S.score>0?'ベストこうしん！':('ベスト '+best+'pt');
-    var txt='星屑もぐ たぬきキャッチで '+S.score+'pt とったよ！ #もぐもぐくずもち';
+    var txt='星屑もぐ もぐキャッチで '+S.score+'pt とったよ！ #もぐもぐくずもち';
     document.getElementById('btnShare').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://hoshikuzu-mogu.github.io/game.html');
     setTimeout(function(){ ovOver.hidden=false; },500);
   }
 
-  var TY=H-58, TW=62;   // たぬきの位置とはば
+  var MW=84, MH=86, MTOP=H-MH;   // もぐちゃんの大きさと位置（画面の下にぴったり）
+  var CATCH_Y=MTOP+14, CATCH_HW=30;
   function update(dt){
     S.t+=dt;
     S.px+=(S.tx-S.px)*Math.min(1,dt*18);
     S.spawn-=dt; if(S.spawn<=0) spawn();
-    for(var i=S.items.length-1;i>=0;i--){
-      var it=S.items[i]; it.y+=it.vy*dt; it.rot+=it.vr*dt;
-      var dx=Math.abs(it.x-S.px);
-      if(it.y+it.rad*.6>=TY-TW*.3 && it.y<TY+24 && dx<TW*.5+it.rad*.4){
+    for(var i=S.items.length-1;i>=0&&S.run;i--){
+      var it=S.items[i]; it.y+=it.vy*dt;
+      var bot=it.y+it.h*.35;
+      if(bot>=CATCH_Y && it.y<H-20 && Math.abs(it.x-S.px)<CATCH_HW+it.w*.3){
         S.items.splice(i,1);
-        if(it.type==='dark'){ SE.hit(); addParts(it.x,it.y,'#3a3f66',10); loseLife(); }
+        if(it.type==='err'){ SE.hit(); addParts(it.x,it.y,'#8D9AB8',10); loseLife(); }
         else if(it.type==='egg'){ SE.egg(); S.combo++; S.score+=5; addParts(it.x,it.y,'#FFC83D',14); paintHud(); }
-        else { S.combo++; S.score+=1+Math.floor(S.combo/10); SE.star(S.combo); addParts(it.x,it.y,'#FFE08A',8); paintHud(); }
+        else if(it.type==='halo'||it.type==='wing'){ SE.angel(); S.combo++; S.score+=3; addParts(it.x,it.y,'#FFFFFF',12); paintHud(); }
+        else { S.combo++; S.score+=1+Math.floor(S.combo/10); SE.tanu(S.combo); addParts(it.x,it.y,'#FFE08A',8); paintHud(); }
         continue;
       }
-      if(it.y-it.rad>H){
+      if(it.y-it.h>H){
         S.items.splice(i,1);
-        if(it.type==='star'){ SE.miss(); loseLife(); }
-        if(!S.run) break;
+        if(it.type==='tanu'){ SE.miss(); loseLife(); }
       }
     }
     for(var j=S.parts.length-1;j>=0;j--){
@@ -335,12 +332,7 @@
     }
     if(S.shake>0) S.shake-=dt;
   }
-
-  function starPath(c,r){
-    c.beginPath();
-    for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.48:r; c[i?'lineTo':'moveTo'](Math.cos(a)*rr,Math.sin(a)*rr); }
-    c.closePath();
-  }
+  function pic(key,x,y,w,h){ var im=imgs[key]; if(im&&im.complete&&im.naturalWidth) ctx.drawImage(im,x-w/2,y-h/2,w,h); }
 
   function draw(now){
     ctx.setTransform(scale,0,0,scale,0,0);
@@ -352,40 +344,33 @@
     if(S.shake>0) ctx.translate((Math.random()-.5)*6,(Math.random()-.5)*6);
 
     S.items.forEach(function(it){
-      ctx.save(); ctx.translate(it.x,it.y);
+      ctx.save(); ctx.translate(it.x,it.y); ctx.rotate(Math.sin(tt*2+it.ph)*.18);
       if(it.type==='egg'){
-        var k=it.rad*2/40; ctx.rotate(Math.sin(it.rot)*.25); ctx.scale(k,k); ctx.translate(-20,-20);
+        var k=it.w/40; ctx.scale(k,k); ctx.translate(-20,-20);
         ctx.fillStyle='#FFFDF6'; ctx.strokeStyle='#B9CBE6'; ctx.lineWidth=1.4; ctx.fill(EGG); ctx.stroke(EGG);
         ctx.fillStyle='#FFC83D'; ctx.beginPath(); ctx.arc(20,20,7.2,0,6.28); ctx.fill();
         ctx.fillStyle='#FFF0B8'; ctx.beginPath(); ctx.arc(17.6,17.6,2.2,0,6.28); ctx.fill();
       } else {
-        ctx.rotate(it.rot); starPath(ctx,it.rad); ctx.lineJoin='round';
-        if(it.type==='dark'){ ctx.fillStyle='#3a3f66'; ctx.strokeStyle='#8D9AB8'; }
-        else { ctx.fillStyle='#FFE08A'; ctx.strokeStyle='#F2B94B'; }
-        ctx.lineWidth=2; ctx.fill(); ctx.stroke();
+        if(it.type==='halo'||it.type==='wing'){ ctx.shadowColor='rgba(78,127,207,.55)'; ctx.shadowBlur=6; }
+        var key=it.type==='tanu'?it.img:it.type;
+        var im=imgs[key]; if(im&&im.complete&&im.naturalWidth) ctx.drawImage(im,-it.w/2,-it.h/2,it.w,it.h);
       }
       ctx.restore();
     });
 
-    var im=imgs[S.tanu];
-    if(im&&im.complete&&im.naturalWidth){ ctx.drawImage(im,S.px-TW/2,TY-TW/2-4,TW,TW); }
+    pic('mogu',S.px,MTOP+MH/2,MW,MH);
     S.parts.forEach(function(p){ ctx.globalAlpha=Math.max(0,p.life*2); ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,2.6,0,6.28); ctx.fill(); });
     ctx.globalAlpha=1;
   }
 
   var last=0;
   function loop(now){
-    if(S.run){
-      if(!last) last=now;
-      var dt=Math.min((now-last)/1000,.05); last=now;
-      update(dt);
-    } else last=0;
-    draw(now);
-    requestAnimationFrame(loop);
+    if(S.run){ if(!last) last=now; var dt=Math.min((now-last)/1000,.05); last=now; update(dt); } else last=0;
+    draw(now); requestAnimationFrame(loop);
   }
 
   /* ---- そうさ ---- */
-  function setX(clientX){ var r=cv.getBoundingClientRect(); S.tx=Math.max(TW/2,Math.min(W-TW/2,(clientX-r.left)/r.width*W)); }
+  function setX(clientX){ var r=cv.getBoundingClientRect(); S.tx=Math.max(MW/2,Math.min(W-MW/2,(clientX-r.left)/r.width*W)); }
   cv.addEventListener('pointerdown',function(e){ setX(e.clientX); try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
   cv.addEventListener('pointermove',function(e){ setX(e.clientX); });
   var keys={};
@@ -394,15 +379,14 @@
     if((e.key==='Enter'||e.key===' ')&&!S.run&&(document.activeElement===document.body)){ e.preventDefault(); startGame(); }
   });
   window.addEventListener('keyup',function(e){ delete keys[e.key]; });
-  setInterval(function(){ if(!S.run) return; if(keys.ArrowLeft) S.tx=Math.max(TW/2,S.tx-26); if(keys.ArrowRight) S.tx=Math.min(W-TW/2,S.tx+26); },16);
+  setInterval(function(){ if(!S.run) return; if(keys.ArrowLeft) S.tx=Math.max(MW/2,S.tx-26); if(keys.ArrowRight) S.tx=Math.min(W-MW/2,S.tx+26); },16);
 
   document.getElementById('btnStart').addEventListener('click',startGame);
   document.getElementById('btnRetry').addEventListener('click',startGame);
   btnSound.addEventListener('click',function(){ soundOn=!soundOn; ls('mogu_catch_sound',soundOn); paintSoundBtn(); if(soundOn){ audio(); tone(880,1320,.1,'triangle',.1); } });
   document.addEventListener('visibilitychange',function(){ if(document.hidden&&S.run){ S.run=false; ovStart.hidden=false; document.querySelector('#ovStart .gov__ttl').textContent='PAUSE'; document.getElementById('btnStart').textContent='つづきから'; S._paused=true; } });
-  S.tanu='puri'; paintLives();
-  var st=document.getElementById('startTanu'); var pick=TANU[Math.floor(Math.random()*TANU.length)]; st.src='img/tanu-'+pick+'.webp';
-  resize(); requestAnimationFrame(loop);
+
+  paintLives(); resize(); requestAnimationFrame(loop);
   if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script>
