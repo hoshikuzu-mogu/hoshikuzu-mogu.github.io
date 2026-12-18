@@ -6,7 +6,7 @@
 <title>もぐキャッチ｜星屑もぐ公式サイト</title>
 <meta name="description" content="星屑もぐのミニゲーム。もぐちゃんを動かして、空から降るたぬきと天使アイテムをキャッチ！">
 <meta name="theme-color" content="#D6E4F1">
-<meta name="build" content="20261218164500">
+<meta name="build" content="20261218173000">
 <link rel="canonical" href="https://hoshikuzu-mogu.github.io/game.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="星屑もぐ 公式サイト">
@@ -241,7 +241,7 @@
   var imgs={};
   function load(k,src){ var im=new Image(); im.src=src; imgs[k]=im; return im; }
   TANU.concat(BAD).forEach(function(n){ load('t_'+n,'img/tanu-'+n+'.webp'); });
-  load('mogu','img/chibi.webp'); load('cushion','img/puffy-glow.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp');
+  load('mogu','img/chibi.webp'); load('cushion','img/halo-drip.webp'); load('halo','img/halo-drip.webp'); load('wing','img/wing-glow.webp');
 
   var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
   var elScore=document.getElementById('score'), elCombo=document.getElementById('combo'), elLives=document.getElementById('lives');
@@ -389,8 +389,8 @@
   }
 
   var MW=84, MH=86, MTOP=H-MH;   // もぐちゃんの大きさと位置（画面の下にぴったり）
-  var CUSH_W=76, CUSH_H=67, CUSH_Y=MTOP-6;   // もぐちゃんが頭の上でかかえるハートのクッション
-  var CATCH_Y=CUSH_Y-CUSH_H*.28, CATCH_HW=32;
+  var CUSH_W=78, CUSH_H=58, CUSH_Y=MTOP+4;   // もぐちゃんの頭の上にういている天使の輪（たぬきをすいこむ）
+  var CATCH_Y=CUSH_Y-CUSH_H*.55, CATCH_HW=32;
   function update(dt){
     S.t+=dt;
     S.px+=(S.tx-S.px)*Math.min(1,dt*18);
@@ -448,11 +448,11 @@
     });
 
     pic('mogu',S.px,MTOP+MH/2,MW,MH);
-    // ハートのクッション（うけとると ぷにっと へこむ）
+    // 天使の輪（うけとると ぷにっと のびちぢみ）
     var bk=Math.sin(S.bump*Math.PI), cim=imgs.cushion;
     var cx0=S.px, cy0=CUSH_Y+Math.sin(tt*3)*1.5;
     if(cim&&cim.complete&&cim.naturalWidth){
-      ctx.save(); ctx.translate(cx0,cy0+CUSH_H/2); ctx.scale(1+.08*bk,1-.16*bk); ctx.drawImage(cim,-CUSH_W/2,-CUSH_H,CUSH_W,CUSH_H); ctx.restore();
+      ctx.save(); ctx.shadowColor='rgba(255,255,255,.9)'; ctx.shadowBlur=8; ctx.translate(cx0,cy0+CUSH_H/2); ctx.scale(1+.08*bk,1-.16*bk); ctx.drawImage(cim,-CUSH_W/2,-CUSH_H,CUSH_W,CUSH_H); ctx.restore();
     }
     (S.caught||[]).forEach(function(c){
       var u=c.t/.22, it=c.img; ctx.save(); ctx.globalAlpha=1-u*u; ctx.translate(S.px+c.x*(1-u),CATCH_Y+8+u*14); ctx.scale(1-.5*u,1-.5*u);
