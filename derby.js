@@ -456,11 +456,20 @@ if(typeof document!=='undefined') (function(){
   }
   sections.push({star:host,ids:extras});
   const found=ls(albumKey)||{};
+  function albumProgress(){
+    const ids=Object.keys(cards);
+    const count=ids.filter(id=>found[id]).length;
+    $('albumCount').textContent=count+'/'+ids.length;
+    $('collection').textContent=count+' / '+ids.length;
+    $('progress').value=count/ids.length;
+    return count;
+  }
   function collect(id,data){
     Object.assign(found,ls(albumKey)||{});
     if(!found[id]||data.initial<data.level){
       found[id]=data;
       ls(albumKey,found);
+      albumProgress();
     }
   }
   function recordCut(plan,theme,words,upgrade){
@@ -491,10 +500,7 @@ if(typeof document!=='undefined') (function(){
   };
   $('openAlbum').onclick=()=>{
     Object.assign(found,ls(albumKey)||{});
-    const total=Object.keys(cards).length;
-    const count=Object.keys(cards).filter(k=>found[k]).length;
-    $('collection').textContent=count+' / '+total;
-    $('progress').value=count/total;
+    const count=albumProgress();
     $('storageNote').hidden=!count||!!ls(albumKey);
     selectShelf(0);
     album.showModal();
@@ -694,7 +700,8 @@ if(typeof document!=='undefined') (function(){
     changeMusic(name);
     for(const id of ['paddock','race','result']) $(id).hidden=id!==name;
     $('phase').textContent=title;
-    $('openAlbum').hidden=name==='race';
+    $('extras').hidden=name==='race';
+    if(name!=='race')albumProgress();
     $('btnRank1').hidden=!rankingEnabled||name==='race';
     for(const [id,n] of [['wallet',state.balance],['record',best]]){
       $(id).textContent=money(n);

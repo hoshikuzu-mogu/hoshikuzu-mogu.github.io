@@ -622,7 +622,7 @@ repeating-linear-gradient(165deg,transparent 0 8%,#ff89ff45 8.1%,transparent 8.4
  .guide{padding:0 8px}
  #paddock .labels{min-height:20px}
  #entries .entry{min-height:0;padding-block:0}
- #entries .choose{min-height:clamp(43px,calc((var(--room) - 345px)/6),58px)}
+ #entries .choose{min-height:clamp(41px,calc((var(--room) - 374px)/6),58px)}
  #entries .inspect{align-self:stretch;align-content:center}
  #entries .inspect img{height:31px}
  .ticket{padding:5px 8px 10px}
@@ -683,7 +683,7 @@ repeating-linear-gradient(165deg,transparent 0 8%,#ff89ff45 8.1%,transparent 8.4
 }
 @media(max-width:600px) and (orientation:portrait) and (max-height:625px){
  .ticket{row-gap:3px}
- #entries .choose{min-height:clamp(43px,calc((var(--room) - 300px)/6),53px)}
+ #entries .choose{min-height:clamp(43px,calc((var(--room) - 365px)/6),53px)}
 }
 @media(max-width:374px){
  #start{font-size:13px}
@@ -745,8 +745,26 @@ dialog#arrival{color:white;height:auto;max-width:100%;padding:0;border-inline:0;
 #btnRank1{display:block}
 @media(max-width:390px){.header__in .home{font-size:12px;padding-inline:4px}}
 
-.extras{display:flex;gap:6px;justify-content:center;align-items:center}
-.extras .gbtn,.extras #btnRank1{margin:8px 0 15px;padding:0 8px;letter-spacing:0;font-size:clamp(11px,3.6vw,14px)}
+/* Paddock and results shortcuts */
+.extras{display:flex;gap:7px;padding:7px 8px 9px;background:#edf4ff;border-bottom:1px solid #c2d4ef}
+.extras button{
+ --base:#5243ab;--shine:#8661de;--edge:#40338b;
+ flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;
+ height:44px;white-space:nowrap;letter-spacing:0;font:800 clamp(12px,3.5vw,15px)/1 var(--jp);
+ border-radius:9px;border:1px solid var(--base);color:white;
+ background:linear-gradient(115deg,transparent 60%,#fff1 60% 70%,transparent 70%),linear-gradient(110deg,var(--shine),var(--base));
+ box-shadow:inset 0 1px #fff6,0 3px var(--edge);touch-action:manipulation
+}
+.extras #btnRank1{display:flex;margin:0;flex-grow:1.12;--shine:#367ddd;--base:#2449a0;--edge:#1c357d}
+.extras small{border-radius:5px;padding:4px 5px;background:#fff;color:#5330a6;font:900 11px/1 Arial,sans-serif}
+.extras #btnRank1 small{background:linear-gradient(#fff7c3,#ffce60);color:#5a3407}
+.extras button:active{transform:translateY(2px);box-shadow:0 1px var(--edge)}
+@media(max-width:600px) and (orientation:portrait){
+ .extras{padding:4px 5px 7px;gap:5px}
+ .extras button{height:40px;gap:4px}
+ .extras small{padding:4px;font-size:10px}
+}
+@media(max-width:359px){.extras button{font-size:11px;gap:2px}.extras small{padding:3px 2px}}
 #album,#replay{margin:auto;border:none;color:#25467a;font:700 14px/1.5 var(--jp);letter-spacing:0;text-align:center}
 #replay{background:transparent;max-width:none;max-height:none;width:100%;height:100dvh;padding:0}
 #replay button{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);z-index:101}
@@ -779,11 +797,6 @@ dialog#arrival{color:white;height:auto;max-width:100%;padding:0;border-inline:0;
 #cardList [data-tone=rainbow]{--hue:linear-gradient(118deg,#fb287b,#ffad2d,#45ffbd,#0f99fa,#c300f2);--glow:#ffecb1}
 #cardList button:enabled:before{content:'';position:absolute;inset:2px 0;z-index:-2;background:repeating-linear-gradient(162deg,transparent 0 9px,#ffffff24 10px,transparent 11px 18px),linear-gradient(115deg,#050930bc,transparent 72%),radial-gradient(ellipse at 80% 40%,#fff9,transparent 60%)}
 #cardList button[data-tone=rainbow]:before{background:repeating-conic-gradient(from 14deg at 67% 68%,transparent 0 4deg,#fff4 5deg,transparent 6deg 9deg),radial-gradient(ellipse at 64% 58%,#fff,#ae37fc 44%,#210664 78%)}
-#cardList img{position:absolute;width:73%;height:auto;right:-16%;top:-15%;transform:rotate(-9deg);z-index:-1;filter:drop-shadow(0 0 3px #fff9)}
-#cardList [data-star=okusuri] img{top:-3%;right:-10%}
-#cardList [data-star=ichinose] img{top:-12%;right:-11%}
-#cardList [data-star=shiitaurus] img{width:90%;right:-19%;top:-23%}
-#cardList .featured img{width:59%;right:-6%;top:-49%}
 #cardList span{position:absolute;top:30%;left:4%;transform:rotate(-7deg) skew(-6deg);text-align:left;font:900 1em/1.12 'Hiragino Mincho ProN','Noto Serif CJK JP',serif;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:.19em #0d113a;text-shadow:0 .12em #101131,0 0 6px #080925}
 #cardList b{display:block}
 #cardList b+b{margin-left:4cqw;color:var(--glow,#c4faff)}
@@ -795,11 +808,7 @@ dialog#arrival{color:white;height:auto;max-width:100%;padding:0;border-inline:0;
 #cardList button small{left:auto;right:5px;background:#09133ace;padding:0 5px;border-radius:4px}
 #cardList button:disabled{opacity:1;color:#8194c2;border:1px dashed #637cac;background:repeating-linear-gradient(-45deg,#ffffff04 0 6px,transparent 6px 12px),#101e40;font:700 26px var(--jp)}
 #cardList button:disabled:after{color:#92a6ce}
-#cardList [data-star=mogu][data-tone=green] img{width:61%;top:-2%;right:-10%;transform:rotate(10deg)}
-#cardList [data-star=mogu][data-tone=red] img{width:95%;top:-46%;right:-27%;transform:rotate(-15deg)}
 #cardList [data-star=mogu][data-tone=red] span{top:39%}
-#cardList [data-star=okusuri][data-tone=entry] img{width:60%;top:6%;right:-4%}
-#cardList [data-star=okusuri][data-tone=green] img{width:92%;top:-22%;right:-23%;transform:rotate(8deg)}
 #cardList [data-tone=red] b+b{color:#ffb5a7}
 
 /* Metallic card edges sit above the portrait, leaving each hit area intact. */
@@ -843,16 +852,34 @@ dialog#arrival{color:white;height:auto;max-width:100%;padding:0;border-inline:0;
 #cardList .cuts .featured{height:45cqw}
 #cardList .cuts [data-slot=entry]{grid-column:1/-1;height:21cqw}
 #cardList .cuts [data-slot=entry] span{top:44%;left:9%;transform:rotate(-4deg) scale(.47);transform-origin:0 0;display:flex;align-items:center;gap:6cqw}
-#cardList .cuts [data-slot=entry] img{width:31%;right:9%;top:-13%;transform:rotate(6deg)}
-#cardList .cuts [data-star=shiitaurus][data-slot=entry] img{width:39%;top:-40%}
 #cardList .cuts [data-slot=entry] i:after{display:none}
-#cardList .cuts [data-tone=blue] img{width:60%;right:-8%;top:-6%}
-#cardList .cuts [data-tone=green] img{width:66%;right:-11%;top:-22%}
-#cardList .cuts [data-tone=red] img{width:84%;right:-17%;top:-12%}
-#cardList .cuts [data-tone=gold] img{width:87%;right:-21%;top:-24%}
-#cardList .cuts .featured img{width:63%;right:-7%;top:-39%}
-#cardList .cuts [data-star=okusuri]:not([data-slot=entry]) img{transform:translateY(9%) rotate(-6deg)}
-#cardList .cuts [data-star=shiitaurus] img{transform:translateY(-5%) rotate(-6deg) scale(1.18);transform-origin:50% 30%}
 #cardList .cuts [data-slot=green] span{top:27%}
 #cardList .cuts [data-slot=red] span{top:36%}
 #cardList .cuts .featured span{top:21%}
+/* Anchor each portrait at eye level, clear of the top label and star strip. */
+#cardList button{--eyes:65%;--portrait:50%;--tilt:-5deg}
+#cardList button[data-star=okusuri]{--eyes:49%}
+#cardList button[data-star=ichinose]{--eyes:65%}
+#cardList button[data-star=shiitaurus]{--eyes:34%}
+#cardList .cuts [data-slot=blue]{--portrait:47%}
+#cardList .cuts [data-slot=green]{--portrait:48%;--tilt:5deg}
+#cardList .cuts [data-slot=red]{--portrait:59%;--tilt:-8deg}
+#cardList .cuts [data-slot=gold]{--portrait:56%}
+#cardList .cuts .featured{--portrait:48%}
+#cardList .cuts [data-slot=entry]{--portrait:22%;--tilt:3deg}
+#cardList img{position:absolute;left:74%;top:52%;width:var(--portrait);height:auto;z-index:-1;transform-origin:50% var(--eyes);transform:translate(-50%,calc(-1 * var(--eyes))) rotate(var(--tilt));filter:drop-shadow(0 0 3px #fff9)}
+#cardList button:not(.featured):not([data-slot=entry]) span{left:6%;transform:rotate(-7deg) skew(-6deg) scale(.78)}
+#cardList .featured span{transform:rotate(-7deg) skew(-6deg) scale(.72)}
+@media(max-width:600px) and (orientation:portrait) and (max-height:650px){
+ #entries .inspect img{height:27px}
+ #entries .inspect small{line-height:1.1}
+ #entries .choose{min-height:clamp(39px,calc((var(--room) - 363px)/6),46px)}
+ .extras button{height:36px}
+ #guestNotice{padding:1px 0}
+}
+@media(max-width:600px) and (orientation:portrait) and (max-height:590px){
+ #entries .inspect img{height:25px}
+ #entries .choose{min-height:36px}
+ #paddock .labels{min-height:16px}
+ .extras{padding-block:2px 5px}
+}

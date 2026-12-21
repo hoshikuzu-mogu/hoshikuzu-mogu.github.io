@@ -9,7 +9,7 @@
 <meta name="description" content="星屑もぐのたぬきダービー。星空の下を走る6匹の着順を予想しよう！">
 <meta name="theme-color" content="#D6E4F1">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="derby.css?v=album4"></head>
+<link rel="stylesheet" href="derby.css?v=menu5"></head>
 <body>
 <header class="header">
   <div class="header__in">
@@ -29,6 +29,10 @@
       <div><small>最高記録</small><strong id="record"></strong></div>
     </div>
     <div class="gbar"><b id="phase"></b><button id="btnSound"></button></div>
+    <div class="extras" id="extras">
+      <button type="button" id="openAlbum" aria-label="カットイン図鑑" aria-describedby="albumCount" aria-haspopup="dialog">カットイン図鑑<small id="albumCount"></small></button>
+      <button type="button" id="btnRank1" aria-label="みんなのランキング" aria-haspopup="dialog" hidden>みんなのランキング<small>TOP 10</small></button>
+    </div>
       <dialog id="arrival" aria-label="ライバーゲスト参戦"><img alt=""><div><small></small><b></b><strong>参戦！</strong></div></dialog>
     <section id="paddock">
       <div id="guestNotice" hidden></div>
@@ -74,7 +78,7 @@
             <button class="gbtn gbtn--s2" id="btnRkSend" type="button">最高記録をのせる</button>
           </div>
           <p class="gov__rk" id="rkLine"></p>
-</section><div class="extras"><button class="gbtn gbtn--sub" id="openAlbum">カットイン図鑑</button><button class="gbtn gbtn--sub" id="btnRank1" hidden>みんなのランキング</button></div>
+</section>
       <dialog id="album" aria-label="カットイン図鑑">
         <div class="albumHead">
           <small>✦　TANUKI DERBY　✦</small>
@@ -126,4 +130,4 @@
   </details>
 </main>
 <footer class="foot">星屑もぐ ♡ #もぐもぐくずもち</footer>
-<script src="derby.js?v=album4"></script></body></html>
+<script src="derby.js?v=menu5"></script></body></html>
