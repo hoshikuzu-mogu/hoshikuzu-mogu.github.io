@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>たぬきダービー｜星屑もぐ公式サイト</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Syncopate:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://hoshikuzu-mogu.github.io/derby.html">
+<meta name="description" content="星屑もぐのたぬきダービー。星空の下を走る6匹の着順を予想しよう！">
+<meta name="theme-color" content="#D6E4F1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="derby.css"></head>
+<body>
+<header class="header">
+  <div class="header__in">
+    <a class="hbadge" href="./" aria-label="トップへ"><img src="derby-assets/img/chibi.webp" alt="" width="36" height="36"></a>
+    <a class="logo" href="./">星屑もぐ<small>.exe</small></a>
+    <div class="mobileTitle">たぬきダービー <small>derby.exe</small></div>
+    <a class="home" href="games.html" id="backLink">← もどる</a>
+  </div>
+</header>
+
+<main>
+  <div class="sec__head"><h2><span class="ghost sec__en" data-t="DERBY"><span class="hl">DERBY</span></span><span class="sec__ja">たぬきダービー</span></h2></div>
+  <div class="win gwrap">
+    <div class="win__bar"><span class="t">derby.exe</span><span class="win__btns"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="night">
+      <div><small>ほし</small><strong id="wallet"></strong></div>
+      <div><small>最高記録</small><strong id="record"></strong></div>
+    </div>
+    <div class="gbar"><b id="phase"></b><button id="btnSound"></button></div>
+      <dialog id="arrival" aria-label="ライバーゲスト参戦"><img alt=""><div><small></small><b></b><strong>参戦！</strong></div></dialog>
+    <section id="paddock">
+      <div id="guestNotice" hidden></div>
+      <div class="forecast"><span id="forecast"></span><button id="tip"></button></div>
+      <div class="pair" id="types"></div>
+      <div class="guide"><span id="how"></span><button id="clear">選び直す</button></div>
+      <div class="entry labels"><span>詳細</span><span>枠</span><span>名前をタップ</span><span>調子</span><span>単勝</span><span>複勝</span><span>予想</span></div>
+      <div id="entries"></div>
+      <div class="ticket">
+        <div class="insight"><strong id="form"></strong><strong id="rate"></strong></div>
+        <div class="stakes"><label for="stake">かける★</label><select id="stake"></select><span id="estimate"></span></div>
+        <button class="gbtn" id="start"></button>
+      </div>
+    </section>
+    <dialog id="profile" aria-labelledby="profileName">
+      <div class="profileHead">PADDOCK　｜　調子と戦績<button id="closeProfile">閉じる</button></div>
+      <div class="lineup"><button id="prev" aria-label="前の出走者">‹</button><div id="portrait"></div><button id="next" aria-label="次の出走者">›</button></div>
+      <h3 id="profileName"></h3><p id="note"></p>
+      <div class="details"><b id="condition"></b><b id="pop"></b><b id="style"></b></div>
+      <p id="styleHelp"></p><p id="profileOdds"></p>
+      <div class="formline">近5走（新しい順）<p id="past"></p></div>
+      <button id="pickThis" class="gbtn"></button>
+    </dialog>
+    <section id="race" hidden>
+      <div class="ticker"><span id="standing"></span><span id="remaining"></span></div>
+      <div id="track"></div>
+      <aside id="cutin" hidden><u aria-hidden="true"></u><img alt=""><s aria-hidden="true"></s><div><small></small><b></b><span></span></div></aside>
+      <div class="call"><img src="derby-assets/img/chibi.webp" alt="もぐ"><p id="live"></p></div><button id="cheer" type="button"><span id="cheerText"></span><b id="cheerScore"></b><span id="cheerBar"><i id="cheerFill"></i></span>
+        </button>
+      <p id="bet"></p>
+    </section>
+    <section id="result" hidden>
+      <div id="champ"></div><div id="photo" hidden></div><h3 id="verdict"></h3><div id="finish"></div>
+      <p id="summary"></p><strong id="paid"></strong>
+      <div id="guestRecord" hidden><img alt=""><div>★ ライバーゲスト ★<strong></strong></div></div>
+      <div class="stats"><p id="report"></p><p id="sequence"></p></div><button class="gbtn" id="allowance">もぐからおこづかい　1,000★</button>
+      <div class="gov__row">
+            <button class="gbtn" id="btnRetry" type="button">もういちど</button>
+            <a class="gbtn gbtn--sub" id="btnShare" href="#" target="_blank" rel="noopener" style="display:inline-grid;place-items:center">Xでシェア</a>
+</div>
+          <div class="gov__name" id="rkForm" hidden>
+            <small id="rankBest"></small><input id="rkName" type="text" maxlength="12" placeholder="なまえ（12もじまで）" autocomplete="off">
+            <button class="gbtn gbtn--s2" id="btnRkSend" type="button">最高記録をのせる</button>
+          </div>
+          <p class="gov__rk" id="rkLine"></p>
+</section><button class="gbtn gbtn--sub" id="btnRank1" hidden>みんなのランキング</button>
+      <dialog id="ovRank" aria-label="みんなのランキング">
+        <div class="gov__box">
+          <p class="gov__ttl">みんなのランキング</p>
+          <p class="metric">これまでの最高所持数 ★ TOP 10</p><ol class="rklist" id="rkList"><li class="empty">よみこみ中…</li></ol>
+          <p class="gov__rk" id="rkMe"></p>
+          <div class="gov__name" id="rkEdit" hidden>
+            <input id="rkName2" type="text" maxlength="12" placeholder="なまえ" autocomplete="off">
+            <button class="gbtn gbtn--sub gbtn--s2" id="btnRkRename" type="button">なまえをかえる</button>
+          </div>
+          <p class="gov__msg" id="rkMsg"></p>
+          <button class="gbtn gbtn--s2" id="btnRankClose" type="button">とじる</button>
+        </div>
+      </dialog>
+</div><div class="gtips"><b>あそびかた</b><span>画像で詳細を確認。名前で予想を選ぼう！</span><span>ゲストを選ぶと本人がカットイン！</span><span>最初に選んだ子を応援！ チャンスは3回。</span><span>3秒で5連打！ 加速しても着順は変わらないよ。</span><span>最終色は表示された枠番の優勝期待度だよ。</span><span>青10%・緑25%・赤60%・金90%・虹100%</span><span>ゲストの虹は、そのゲストの優勝確定！</span><span>調子は ◎ 絶好調 ＞ ○ 好調 ＞ △ 不調</span><span>人気順は単勝オッズ、脚質は走り方の目安。</span><span>的中すると、かけた★ × 倍率がもらえるよ。</span><span>0★になったら、もぐがおこづかいをくれるよ。</span></div>
+  <details class="credit">
+    <summary class="credit__ttl">CREDIT</summary>
+    <ul>
+      <li>発走 / <a href="https://opentracks.com/se/detail/1316" target="_blank" rel="noopener">ゲーム・レース開始</a></li>
+      <li>Causality Sound（OpenTracks）</li>
+      <li>カットイン / <a href="https://soundeffect-lab.info/sound/anime/" target="_blank" rel="noopener">効果音ラボ「シャキーン3」</a></li>
+      <li>ゴール / <a href="https://soundeffect-lab.info/sound/anime/" target="_blank" rel="noopener">効果音ラボ「試合終了のゴング」</a></li>
+      <li>操作音・連打 / <a href="https://soundeffect-lab.info/sound/button/" target="_blank" rel="noopener">効果音ラボ</a>・<a href="https://maou.audio/se_system49/" target="_blank" rel="noopener">魔王魂</a></li>
+      <li>音楽：<a href="https://maou.audio/" target="_blank" rel="noopener">魔王魂</a></li>
+      <li>パドック / <a href="https://maou.audio/bgm_neorock83/" target="_blank" rel="noopener">ネオロック83</a></li>
+      <li>レース / <a href="https://maou.audio/bgm_fantasy03/" target="_blank" rel="noopener">ファンタジー03</a>・<a href="https://maou.audio/bgm_fantasy12/" target="_blank" rel="noopener">ファンタジー12</a></li>
+      <li>ゲスト登場 / <a href="https://maou.audio/bgm_fantasy15/" target="_blank" rel="noopener">ファンタジー15</a></li>
+      <li>結果 / <a href="https://maou.audio/bgm_cyber13/" target="_blank" rel="noopener">サイバー13</a></li>
+      <li>ライバーゲスト / オクスリノメタネ</li>
+      <li>ライバーゲスト / イチノセモドキ</li>
+      <li>ライバーゲスト / シィタウロス</li>
+      <li>たぬきのイラスト / <a href="https://booth.pm/ja/items/4996583" target="_blank" rel="noopener">ササミストリート</a></li>
+      <li>効果音 / <a href="https://taira-komori.net/" target="_blank" rel="noopener">効果音で遊ぼう！（小森平）</a></li>
+      <li><span>Font: DotGothic16, VT323, Syncopate,</span> <span>Zen Kaku Gothic New / <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></span></li>
+      <li>ホームページ制作 / <a href="https://minatohiro-official.github.io/iroha-minto/" target="_blank" rel="noopener">イロハミント</a><span>（湊音ヒロ）</span></li>
+    </ul>
+  </details>
+</main>
+<footer class="foot">星屑もぐ ♡ #もぐもぐくずもち</footer>
+<script src="derby.js"></script></body></html>

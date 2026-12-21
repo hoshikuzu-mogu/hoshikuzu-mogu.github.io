@@ -24,12 +24,10 @@ a.game:active{transform:translate(2px,2px);box-shadow:2px 3px #839fca}
 h2{font-size:clamp(20px,5.9vw,26px);line-height:1.25;margin:0;white-space:nowrap}
 p{font-size:clamp(12px,3.55vw,15px);margin:6px 0 13px}
 .play{display:inline-block;color:white;background:#507bca;box-shadow:0 3px #33599b;border-radius:5px;padding:7px 21px;font-size:14px}
-.locked{border-color:#8c9ac1;box-shadow:4px 5px #93a4c7;cursor:default}
-.locked .bar{color:#556689;background:#e7ebf7;border-color:#b9c4e0}
-.locked .row{color:#fff;background:repeating-linear-gradient(-45deg,#ffffff06 0 7px,transparent 7px 14px),linear-gradient(110deg,#344775,#655e92)}
-.locked .art{display:grid;place-items:center;font-size:clamp(42px,12vw,58px);text-shadow:0 3px 12px #aacaff80}
-.locked h2{letter-spacing:.2em;font-size:28px}
-.locked p{font:700 clamp(18px,5vw,22px)/1.4 Georgia,serif;color:#e3edff;white-space:nowrap;margin:4px 0}
+.derby .row{background:radial-gradient(ellipse at bottom left,#758aba,transparent 64%),linear-gradient(120deg,#233a71,#54538f);color:white}
+.derby .hero{width:66%;height:85%;left:30%;bottom:0;transform:rotate(8deg)}
+.derby .friend{width:55%;height:68%;left:1%;top:5%;transform:rotate(-12deg)}
+.derby .play{color:#423568;background:#ffeb9e;box-shadow:0 3px #d49a58}
 footer{text-align:center;font:14px monospace;color:#395884}
 @media(max-height:620px){main{margin-top:12px}main .pad{width:42px;height:42px;font-size:25px}h1{margin:9px 0 12px;font-size:30px}.row{min-height:110px}.art{height:94px}}
 
@@ -42,8 +40,8 @@ footer{text-align:center;font:14px monospace;color:#395884}
 <div class="bar">mogu-catch.exe<span aria-hidden="true">✦ ✦ ✦</span></div>
 <div class="row"><div class="art"><img class="hero" src="img/chibi.webp" alt=""><img class="friend" src="img/tanu-maru.webp" alt=""></div>
 <div class="info"><h2>もぐキャッチ</h2><p>たぬきを落とさずキャッチ！</p><span class="play">あそぶ　▶</span></div></div></a>
-<section class="game locked" aria-label="未公開のゲーム" aria-disabled="true">
-<div class="bar">LOCKED<span aria-hidden="true">✦ ✦ ✦</span></div>
-<div class="row"><div class="art" aria-hidden="true">🔒</div>
-<div class="info"><h2>？？？</h2><p>𝐜𝐨𝐦𝐢𝐧𝐠 𝐬𝐨𝐨𝐧…</p></div></div></section>
+<a class="game derby" href="derby.html">
+<div class="bar">derby.exe<span aria-hidden="true">✦ ✦ ✦</span></div>
+<div class="row"><div class="art"><img class="friend" src="derby-assets/img/tanu-omekashi.webp" alt=""><img class="hero" src="derby-assets/img/tanu-pa.webp" alt=""></div>
+<div class="info"><h2>たぬきダービー</h2><p>６匹の着順を予想しよう！</p><span class="play">あそぶ　▶</span></div></div></a>
 <footer>星屑もぐ ♡ game.exe</footer></main></body></html>
