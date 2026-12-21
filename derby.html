@@ -9,7 +9,7 @@
 <meta name="description" content="星屑もぐのたぬきダービー。星空の下を走る6匹の着順を予想しよう！">
 <meta name="theme-color" content="#D6E4F1">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="derby.css"></head>
+<link rel="stylesheet" href="derby.css?v=album4"></head>
 <body>
 <header class="header">
   <div class="header__in">
@@ -74,7 +74,20 @@
             <button class="gbtn gbtn--s2" id="btnRkSend" type="button">最高記録をのせる</button>
           </div>
           <p class="gov__rk" id="rkLine"></p>
-</section><button class="gbtn gbtn--sub" id="btnRank1" hidden>みんなのランキング</button>
+</section><div class="extras"><button class="gbtn gbtn--sub" id="openAlbum">カットイン図鑑</button><button class="gbtn gbtn--sub" id="btnRank1" hidden>みんなのランキング</button></div>
+      <dialog id="album" aria-label="カットイン図鑑">
+        <div class="albumHead">
+          <small>✦　TANUKI DERBY　✦</small>
+          <div><b>カットイン図鑑</b><strong id="collection"></strong></div>
+          <button id="albumClose" aria-label="とじる">×</button>
+          <progress id="progress" max="1"></progress>
+          <nav aria-label="図鑑の分類"><button>もぐ</button><button>ゲスト</button><button>名セリフ</button></nav>
+        </div>
+        <p id="storageNote" hidden>この端末では記録を保存できません</p>
+        <div id="cardList"></div>
+        <p>集めた演出はこのブラウザに保存されます</p>
+      </dialog>
+      <dialog id="replay" aria-label="カットイン再生"><button>図鑑にもどる</button></dialog>
       <dialog id="ovRank" aria-label="みんなのランキング">
         <div class="gov__box">
           <p class="gov__ttl">みんなのランキング</p>
@@ -88,7 +101,7 @@
           <button class="gbtn gbtn--s2" id="btnRankClose" type="button">とじる</button>
         </div>
       </dialog>
-</div><div class="gtips"><b>あそびかた</b><span>画像で詳細を確認。名前で予想を選ぼう！</span><span>ゲストを選ぶと本人がカットイン！</span><span>最初に選んだ子を応援！ チャンスは3回。</span><span>3秒で5連打！ 加速しても着順は変わらないよ。</span><span>最終色は表示された枠番の優勝期待度だよ。</span><span>青10%・緑25%・赤60%・金90%・虹100%</span><span>ゲストの虹は、そのゲストの優勝確定！</span><span>調子は ◎ 絶好調 ＞ ○ 好調 ＞ △ 不調</span><span>人気順は単勝オッズ、脚質は走り方の目安。</span><span>的中すると、かけた★ × 倍率がもらえるよ。</span><span>0★になったら、もぐがおこづかいをくれるよ。</span></div>
+</div><div class="gtips"><b>あそびかた</b><span>画像で詳細を確認。名前で予想を選ぼう！</span><span>ゲストを選ぶと本人がカットイン！</span><span>最初に選んだ子を応援！ チャンスは3回。</span><span>3秒で5連打！ 加速しても着順は変わらないよ。</span><span>最終色は表示された枠番の優勝期待度だよ。</span><span>青★1・緑★2・赤★3・金★4・虹★5</span><span>虹のカットインは、その子の優勝確定！</span><span>調子は ◎ 絶好調 ＞ ○ 好調 ＞ △ 不調</span><span>人気順は単勝オッズ、脚質は走り方の目安。</span><span>的中すると、かけた★ × 倍率がもらえるよ。</span><span>0★になったら、もぐがおこづかいをくれるよ。</span></div>
   <details class="credit">
     <summary class="credit__ttl">CREDIT</summary>
     <ul>
@@ -113,4 +126,4 @@
   </details>
 </main>
 <footer class="foot">星屑もぐ ♡ #もぐもぐくずもち</footer>
-<script src="derby.js?v=rank1"></script></body></html>
+<script src="derby.js?v=album4"></script></body></html>

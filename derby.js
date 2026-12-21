@@ -434,7 +434,145 @@ if(typeof document!=='undefined') (function(){
   document.addEventListener('visibilitychange',syncMusic);
   window.addEventListener('pagehide',()=>{epoch++;stopTrack(0)});
   window.addEventListener('pageshow',syncMusic);
+  const starsFor=level=>'★'.repeat(level+1)+'☆'.repeat(4-level);
+  const albumKey='mogu-derby-cuts-v1';
+  const album=$('album'),replay=$('replay'),box=$('cutin');
+  const cards={},sections=[];
+  for(const star of [host,...guests]){
+    const ids=[];
+    if(star!==host)ids.push(star.file+'-entry');
+    for(const [tone] of signals)ids.push((star.file||'mogu')+'-'+tone);
+    for(const id of ids)cards[id]={star};
+    sections.push({star,ids});
+  }
+  const extras=[];
+  for(const [r,g,p] of [[1,1,3],[2,0,0],[1,1,0],[5,1,0],[3,1,0]]){
+    for(const roll of [0,1]){
+      const [theme,,words]=cutScene(r,g,p,null,false,()=>roll);
+      const id=theme+roll;
+      cards[id]={star:host,words};
+      extras.push(id);
+    }
+  }
+  sections.push({star:host,ids:extras});
+  const found=ls(albumKey)||{};
+  function collect(id,data){
+    Object.assign(found,ls(albumKey)||{});
+    if(!found[id]||data.initial<data.level){
+      found[id]=data;
+      ls(albumKey,found);
+    }
+  }
+  function recordCut(plan,theme,words,upgrade){
+    const {guest,initial,subject}=plan;
+    const level=upgrade?plan.level:initial;
+    const id=extras.find(k=>cards[k].words===words)||
+      (guest?.file||'mogu')+'-'+signals[level][0];
+    collect(id,{initial,level,i:subject.i,theme,words});
+  }
+  let timer;
+  function watch(id){
+    const {star}=cards[id],data=found[id];
+    if(id.endsWith('-entry')){
+      introduceGuest({file:star.file,i:data.i},true);
+      return;
+    }
+    const plan={...data,subject:{i:data.i},guest:star===host?null:star};
+    replay.prepend(box);
+    replay.showModal();
+    displayCut(plan,data.theme,data.words);
+    if(plan.initial!==plan.level)timer=setTimeout(()=>paintSignal(box,plan,true),940);
+  }
+  replay.onclick=()=>replay.close();
+  replay.onclose=()=>{
+    clearTimeout(timer);
+    box.hidden=true;
+    $('race').append(box);
+  };
+  $('openAlbum').onclick=()=>{
+    Object.assign(found,ls(albumKey)||{});
+    const total=Object.keys(cards).length;
+    const count=Object.keys(cards).filter(k=>found[k]).length;
+    $('collection').textContent=count+' / '+total;
+    $('progress').value=count/total;
+    $('storageNote').hidden=!count||!!ls(albumKey);
+    selectShelf(0);
+    album.showModal();
+  };
+  const tabs=album.querySelectorAll('nav button');
+  tabs.forEach((tab,i)=>tab.onclick=()=>selectShelf(i));
+  function selectShelf(page){
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',i===page));
+    const list=$('cardList');
+    list.replaceChildren();
+    for(const [index,{star,ids}] of sections.entries()){
+      if(page!==(ids===extras?2:index?1:0))continue;
+      const seen=ids.filter(k=>found[k]).length;
+      const heading=document.createElement('h3');
+      const score=document.createElement('small');
+      score.textContent=seen+' / '+ids.length;
+      heading.append(ids===extras?'もぐの特別なセリフ':index&&!seen?'ゲスト '+index+'　？？？':star.name,score);
+      list.append(heading);
+      const row=document.createElement('div');
+      row.className=ids===extras?'quotes':'cuts';
+      for(const id of ids){
+        const button=document.createElement('button'),data=found[id];
+        button.disabled=!data;
+        const no=String(Object.keys(cards).indexOf(id)+1).padStart(2,'0');
+        button.dataset.number='No. '+no;
+        if(ids!==extras){
+          button.dataset.slot=id.split('-')[1];
+          if(button.dataset.slot==='rainbow')button.className='featured';
+        }
+        if(data){
+          const art=document.createElement('img');
+          art.src=star.image;
+          art.alt='';
+          const [tone,label,,line]=signals[data.level]||['entry','参戦'];
+          button.dataset.tone=tone;
+          button.dataset.star=star.file||'mogu';
+          const title=document.createElement('span');
+          const legend={mogu:'この瞬間、|君が伝説だ。',okusuri:'君の声が、|いちばん効く。',ichinose:'もどきでも、|速さは本物。',shiitaurus:"I'm|DEATH!!"};
+          const words=tone==='rainbow'?legend[button.dataset.star]:tone==='entry'?star.name+'|参戦！':cards[id].words||line;
+          for(const phrase of words.split('|')){
+            const part=document.createElement('b');
+            part.textContent=phrase;
+            part.style.fontSize=Math.min(title.childElementCount?12:9,59/phrase.length)+'cqw';
+            title.append(part);
+          }
+          const tag=document.createElement('small');
+          tag.textContent=(data.level>data.initial?'昇格 · ':'')+label;
+          button.append(art,title,tag);
+          button.setAttribute('aria-label',star.name+' '+label+(tone==='entry'?'':' 期待度 '+(data.level+1)+'/5')+' '+words.replace('|','')+'を再生');
+          if(tone!=='entry'){
+            const rating=document.createElement('em');
+            rating.textContent='期待度 '+starsFor(data.level);
+            button.append(rating);
+          }
+          button.onclick=()=>watch(id);
+        }else{
+          button.textContent='？';
+          button.setAttribute('aria-label',no+' 未発見');
+        }
+        const frame=document.createElement("i");
+        frame.setAttribute("aria-hidden","true");
+        button.append(frame);
+        row.append(button);
+      }
+      list.append(row);
+    }
+    album.scrollTop=0;
+  }
+  $('albumClose').onclick=()=>album.close();
+
   function cutIn(plan,rank,gap,perfect){
+    const guest=plan.guest;
+    const [theme,,line]=cutScene(rank,gap,perfect,guest,pick.file===guest?.file);
+    const words=(!guest&&plan.initial===plan.level&&plan.level<4&&Math.random()<.5?line:signals[plan.initial][3]);
+    displayCut(plan,theme,words);
+    recordCut(plan,theme,words,false);
+  }
+  function displayCut(plan,theme,words){
     const {guest,subject}=plan;
     play('shakin3',1,.66);
     const performer=guest||host;
@@ -445,10 +583,8 @@ if(typeof document!=='undefined') (function(){
     box.classList.remove('promoted');
     img.src=performer.image;
     img.alt=performer.name;
-    const [theme,,line]=cutScene(rank,gap,perfect,guest,pick.file===guest?.file);
     box.dataset.theme=theme;
-    box.querySelector('b').textContent=guest?guest.name:'星屑もぐ';
-    const words=(!guest&&plan.initial===plan.level&&plan.level<4&&Math.random()<.5?line:signals[plan.initial][3]);
+    box.querySelector('b').textContent=performer.name;
     setQuote(box,words);
     paintSignal(box,plan,false);
     box.hidden=false;
@@ -461,7 +597,7 @@ if(typeof document!=='undefined') (function(){
     stage.dataset.star=guest?.file||'mogu';
     stage.innerHTML='<section class="portrait"><img alt=""></section><section class="light"></section><section class="type"></section><section class="seal"></section>';
     stage.querySelector('img').src=performer.image;
-    stage.querySelector('.seal').textContent=(upgrade?'昇格！　':'')+performer.name+'　'+(subject.i+1)+'番 優勝確定';
+    stage.querySelector('.seal').textContent=(upgrade?'昇格！　':'')+performer.name+'　'+(subject.i+1)+'番 優勝確定 '+starsFor(4);
     box.append(stage);
     const line=(t,x,y,size,a,offsets=[])=>{
      const row=document.createElement('section');row.className='word'
@@ -521,10 +657,11 @@ if(typeof document!=='undefined') (function(){
     quote.replaceChildren(first,last);
   }
   function paintSignal(box,plan,upgrade){
-    const [tone,label,q,line]=signals[upgrade?plan.level:plan.initial];
+    const level=upgrade?plan.level:plan.initial;
+    const [tone,label,,line]=signals[level];
     box.dataset.tone=tone;
     box.classList.toggle('promoted',upgrade);
-    box.querySelector('small').textContent=(upgrade?'昇格！ ':'')+label+' ｜ '+(plan.subject.i+1)+'番 '+(q===1?'優勝確定':'優勝期待度 '+Math.round(q*100)+'%');
+    box.querySelector('small').textContent=(upgrade?'昇格！ ':'')+label+' ｜ '+(plan.subject.i+1)+'番 '+'期待度 '+starsFor(level);
     if(tone==='rainbow'){
       if(upgrade)play('decision49',1.18,.34);
       showLegend(box,plan,upgrade);
@@ -557,6 +694,7 @@ if(typeof document!=='undefined') (function(){
     changeMusic(name);
     for(const id of ['paddock','race','result']) $(id).hidden=id!==name;
     $('phase').textContent=title;
+    $('openAlbum').hidden=name==='race';
     $('btnRank1').hidden=!rankingEnabled||name==='race';
     for(const [id,n] of [['wallet',state.balance],['record',best]]){
       $(id).textContent=money(n);
@@ -630,7 +768,7 @@ if(typeof document!=='undefined') (function(){
   });
   $('clear').onclick=()=>{picks=[];pick=null;update()};
   const arrival=$('arrival');
-  function introduceGuest(entrant){
+  function introduceGuest(entrant,preview=false){
     const guest=guestFor(entrant);
     arrival.dataset.star=guest.file;
     arrival.querySelector('img').src=guest.image;
@@ -638,6 +776,7 @@ if(typeof document!=='undefined') (function(){
     arrival.querySelector('b').textContent=guest.name;
     arrival.setAttribute('aria-label',guest.name+'参戦！');
     arrival.showModal();
+    if(!preview)collect(guest.file+'-entry',{i:entrant.i});
     if(unlocked)play('shakin3',1.14,.64);
     const timer=setTimeout(()=>arrival.close(),2200);
     arrival.onclose=()=>clearTimeout(timer);
@@ -789,6 +928,7 @@ if(typeof document!=='undefined') (function(){
         if(!upgraded&&signal.initial!==signal.level&&held>=940&&held<holdMs){
           upgraded=true;
           paintSignal(overlay,signal,true);
+          recordCut(signal,overlay.dataset.theme,signals[signal.initial][3],true);
         }
         if(held<holdMs)return requestAnimationFrame(frame);
         start+=held;
