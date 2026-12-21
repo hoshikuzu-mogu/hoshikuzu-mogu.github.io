@@ -111,29 +111,36 @@ const gags={
   omekashi:{slot:2,kind:'rich',tag:'１億！？',line:'イチオクエンホシイ、賞金に反応！',reply:'もらえるのは、ほし★だよ！'}
 };
 const signals=[
-  ['blue','青',.10,'夢はまだ、|走ってる。'],
-  ['green','緑',.25,'追い風は、|君の声だ。'],
-  ['red','赤',.60,'この一歩で、|覆せ。'],
-  ['gold','金',.90,'星に願うな。|つかみに行け。'],
+  ['blue','青',.05,'夢はまだ、|走ってる。'],
+  ['green','緑',.14,'追い風は、|君の声だ。'],
+  ['red','赤',.46,'この一歩で、|覆せ。'],
+  ['gold','金',.796,'星に願うな。|つかみに行け。'],
   ['rainbow','虹',1,'この瞬間、|君が伝説だ。']
 ];
-// Wager settled first. Allocate p-.10 among stronger signals, then sample
-// P(signal | result) by Bayes so each final color has the advertised rate.
+// Choose the final signal after settlement. For a uniformly selected runner
+// the target mix is 55/25/12/5/3, including guaranteed guest reveals.
 function signalPlan(order,pick,rng=Math.random){
   const visitor=order.find(guestFor);
   if(visitor&&visitor!==pick&&order[0]===visitor)
     return {level:4,initial:4,subject:visitor,guest:guestFor(visitor)};
-  const p=pick.win/(visitor&&visitor!==pick?1-visitor.win:1);
-  const shares=pick===visitor?[.18,.14,.08,.60]:[.40,.32,.18,.10];
+  const guest=guestFor(pick)||null;
+  const p=pick.win/(visitor&&!guest?1-visitor.win:1);
   const won=order[0]===pick;
+  const blue=signals[0][2];
+  // Reserve rainbow for 5% of ordinary wins and 25% of selected guest wins.
+  const rainbow=p*(guest ? .25 : .05);
+  const targets=[0,.25,.12,.05];
+  const excess=targets.reduce((sum,m,j)=>sum+m*(signals[j][2]-blue),0);
+  const scale=(p-blue-rainbow*(1-blue))/excess;
+  // Bayes weighting keeps P(win | final color) calibrated for each pick.
   let roll=rng()*(won?p:1-p),level=0;
   for(let j=1;j<signals.length;j++){
-    const q=signals[j][2],mass=shares[j-1]*(p-.10)/(q-.10);
+    const q=signals[j][2],mass=j===4?rainbow:targets[j]*scale;
     roll-=mass*(won?q:1-q);
     if(roll<0){level=j;break}
   }
-  const guest=guestFor(pick)||null;
-  const initial=(guest&&level===4)||!level||rng()>=.58?level:[0,0,0,2,3][level];
+  // Only non-blue signals other than guest rainbows can upgrade.
+  const initial=!level||(guest&&level===4)||rng()>=.584?level:[0,0,0,2,3][level];
   return {level,initial,subject:pick,guest};
 }
 function cutScene(rank,gap,perfect,guest,pickIsGuest,rng=Math.random){
