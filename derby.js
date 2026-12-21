@@ -281,14 +281,14 @@ if(typeof document!=='undefined') (function(){
     src.connect(g); g.connect(a.destination); src.start(); return true;
   }
   /* ---- みんなのランキング（Supabase） ---- */
-  const rankingEnabled=false; // Enable after derby-ranking.sql is installed.
+  const rankingEnabled=true;
   var SB='https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/', KEY='sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC';
   function rpc(fn,body){
     return fetch(SB+fn,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})})
       .then(function(r){ return r.json().catch(function(){return null;}).then(function(d){ if(!r.ok) throw new Error('server'); return d; }); });
   }
   var uid=ls('mogu-derby-uid');
-  if(!uid){ uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,12); ls('mogu-derby-uid',uid); }
+  if(!uid){ uid='u'+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''); ls('mogu-derby-uid',uid); }
   var myName=ls('mogu-derby-name')||'';
   var elRkForm=document.getElementById('rkForm'), elRkName=document.getElementById('rkName'), elRkLine=document.getElementById('rkLine');
   var ovRank=document.getElementById('ovRank'), elRkList=document.getElementById('rkList'), elRkMe=document.getElementById('rkMe');
