@@ -267,7 +267,7 @@ if(typeof document!=='undefined') (function(){
   function paintSoundBtn(){ btnSound.textContent=soundOn?'♪ おと ON':'♪ おと OFF'; btnSound.setAttribute('aria-pressed',String(soundOn)); }
   paintSoundBtn();
   var ac=null;
-  function audio(){ if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=false; } } if(ac&&ac.state==='suspended') ac.resume(); return ac; }
+  function audio(){ if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=false; } } if(ac&&(ac.state==='suspended'||ac.state==='interrupted')) ac.resume().catch(()=>{}); return ac; }
   var BUF={};
   function loadSE(){
     var a=audio(); if(!a||loadSE.done) return; loadSE.done=true;
@@ -355,30 +355,40 @@ if(typeof document!=='undefined') (function(){
     guest:{src:'derby-assets/bgm/fantasy15.mp3',offset:.49,level:.30}
   };
   let scene='paddock',unlocked=false,active=null,epoch=0,started=0;
+  // Decode before the first gesture without opening a live audio output.
+  let decoder;
+  try{
+    const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    decoder=new Offline(2,1,44100);
+  }catch{}
   const pending=new Map(),decoded=new Map();
-  function loadTrack(key){
+  function bufferFor(key){
+    if(decoded.has(key))return decoded.get(key);
     if(!pending.has(key)){
-      const task=fetch(music[key].src).then(r=>{
+      const request=fetch(music[key].src).then(r=>{
         if(!r.ok)throw Error('BGM unavailable');
         return r.arrayBuffer();
       }).catch(()=>{pending.delete(key);return null});
-      pending.set(key,task);
+      pending.set(key,request);
     }
-    return pending.get(key);
-  }
-  function bufferFor(key){
-    if(!decoded.has(key)){
-      const task=loadTrack(key).then(bytes=>{
-        if(!bytes)throw Error('No BGM data');
-        return new Promise((ok,fail)=>ac.decodeAudioData(bytes.slice(0),ok,fail));
-      }).catch(()=>{decoded.delete(key);return null});
-      decoded.set(key,task);
-    }
-    return decoded.get(key);
+    const context=ac||decoder;
+    if(!context)return Promise.resolve(null);
+    const task=pending.get(key).then(bytes=>{
+      if(!bytes)throw Error('No BGM data');
+      return new Promise((ok,fail)=>context.decodeAudioData(bytes.slice(0),ok,fail));
+    }).catch(()=>{decoded.delete(key);return null});
+    decoded.set(key,task);
+    return task;
   }
   const nextRace=()=>state.count%2?'race2':'race1';
-  function warm(){
-    for(const key of ['paddock',nextRace(),'guest'])loadTrack(key);
+  function warm(key){
+    if(!soundOn)return;
+    bufferFor(key);
+    if(key==='paddock')bufferFor(nextRace());
+    if(key==='race1'||key==='race2'){
+      bufferFor('guest');
+      bufferFor('result');
+    }
   }
   function stopTrack(seconds){
     if(!active)return;
@@ -390,7 +400,7 @@ if(typeof document!=='undefined') (function(){
     node.stop(now+seconds+.005);
   }
   let musicHeld=false;
-  function syncMusic(){
+  async function syncMusic(){
     const id=++epoch,key=scene,track=music[key];
     if(musicHeld||!unlocked||!track||!soundOn||document.hidden){
       stopTrack(soundOn&&!document.hidden ? .12 : 0);return;
@@ -398,39 +408,52 @@ if(typeof document!=='undefined') (function(){
     if(!audio())return;
     if(active?.key===key)return;
     stopTrack(key==='guest' ? .09 : .15);
-    if(key==='paddock')bufferFor(nextRace());
-    if(key==='race1'||key==='race2'){bufferFor('guest');bufferFor('result')}
-    bufferFor(key).then(buffer=>{
-      if(!buffer||id!==epoch||scene!==key||!soundOn||document.hidden)return;
-      const elapsed=(performance.now()-started)/1000;
-      const remaining=key==='guest'?6.27-elapsed:21.07-elapsed;
-      if(!track.loop&&remaining<=.1)return;
-      const node=ac.createBufferSource(),gain=ac.createGain(),now=ac.currentTime;
-      node.buffer=buffer;node.loop=!!track.loop;
-      node.connect(gain);gain.connect(ac.destination);
-      gain.gain.setValueAtTime(0,now);
-      gain.gain.linearRampToValueAtTime(track.level,now+.07);
-      if(!track.loop){
-        gain.gain.setValueAtTime(track.level,now+Math.max(.07,remaining-1.15));
-        gain.gain.linearRampToValueAtTime(0,now+remaining);
-      }
-      const offset=track.offset+(track.loop?elapsed%buffer.duration:elapsed);
-      node.start(now,offset);
-      active={node,gain,key};
-    });
+    // A slow transfer must not start music halfway through an unrelated action.
+    const requested=performance.now();
+    warm(key);
+    const ready=bufferFor(key);
+    if(ac.state!=='running'){
+      try{await ac.resume()}catch{return}
+    }
+    const buffer=await ready;
+    if(!buffer||id!==epoch||scene!==key||!soundOn||document.hidden||musicHeld)return;
+    if(performance.now()-requested>300||ac.state!=='running')return;
+    const elapsed=(performance.now()-started)/1000;
+    const remaining=key==='guest'?6.27-elapsed:21.07-elapsed;
+    if(!track.loop&&remaining<=.1)return;
+    const node=ac.createBufferSource(),gain=ac.createGain(),now=ac.currentTime;
+    node.buffer=buffer;node.loop=!!track.loop;
+    node.connect(gain);gain.connect(ac.destination);
+    gain.gain.setValueAtTime(0,now);
+    const fade=track.loop ? .65:Math.min(.38,remaining*.4);
+    gain.gain.linearRampToValueAtTime(track.level,now+fade);
+    if(!track.loop){
+      gain.gain.setValueAtTime(track.level,now+Math.max(fade,remaining-1.15));
+      gain.gain.linearRampToValueAtTime(0,now+remaining);
+    }
+    const offset=track.loop?track.offset:track.offset+elapsed;
+    node.start(now,offset);
+    active={node,gain,key};
+
   }
   function changeMusic(next){
     scene=next==='race'?nextRace():next;
     started=performance.now();
-    if(scene==='paddock')warm();
+    if(!unlocked)warm(scene);
     syncMusic();
   }
   function unlock(){
     if(!soundOn)return;
-    if(!unlocked){unlocked=true;if(music[scene]?.loop)started=performance.now()}
+    unlocked=true;
     syncMusic();
   }
-  document.addEventListener('click',unlock,true);
+  document.addEventListener('click',event=>{
+    if(event.target.closest('#btnSound'))return;
+    if(event.target.closest('#start,#btnRetry')&&soundOn){unlocked=true;audio();return}
+    // Retry a missed paddock cue only on a deliberate prediction change.
+    const choosing=scene==='paddock'&&!active&&event.target.closest('.choose,#types button,#pickThis');
+    if(!unlocked||ac?.state!=='running'||choosing)unlock();
+  },true);
   document.addEventListener('visibilitychange',syncMusic);
   window.addEventListener('pagehide',()=>{epoch++;stopTrack(0)});
   window.addEventListener('pageshow',syncMusic);
@@ -718,7 +741,7 @@ if(typeof document!=='undefined') (function(){
       $(id).classList.toggle('long',money(n).length>11);
     }
   }
-  document.addEventListener('pointerdown',loadSE,{once:true});
+  document.addEventListener('pointerdown',()=>{if(soundOn)loadSE()},{once:true});
   document.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button||!soundOn||button.disabled||button===btnSound||button.id==='start'||button.id==='cheer')return;
@@ -835,7 +858,7 @@ if(typeof document!=='undefined') (function(){
   $('stake').onchange=e=>{stake=Number(e.target.value);update()};
   $('start').onclick=()=>{
     if(arrival.open||!rate||!pick||$('paddock').hidden||stake<=0||stake>state.balance)return;
-    loadSE();audio();
+    if(soundOn){unlocked=true;loadSE();audio();}
     const order=draw(group),rank=order.indexOf(pick)+1;
     const paid=settle(order,picks,kind,stake,rate);
     screen('race','第'+(state.count+1)+'レース　出走！');
@@ -966,6 +989,8 @@ if(typeof document!=='undefined') (function(){
       if(previous<0&&t<1){
         track.dataset.signal='START！';
         play('go1316',1,.68);
+        // One more musical cue if the download missed the countdown.
+        if(!active&&elapsed<.3)syncMusic();
       }
       if(t>.55&&track.hasAttribute('data-signal'))delete track.dataset.signal;
 
