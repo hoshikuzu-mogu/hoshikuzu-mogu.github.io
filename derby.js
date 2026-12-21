@@ -465,7 +465,7 @@ if(typeof document!=='undefined') (function(){
   window.addEventListener('pagehide',()=>{epoch++;stopTrack(0)});
   window.addEventListener('pageshow',syncMusic);
   // Give both the opening and promoted lines their own reading time.
-  const cutMs={arrival:4000,beforeUpgrade:4000,standard:4500,rainbow:5500};
+  const cutMs=2500;
   const starsFor=level=>'★'.repeat(level+1)+'☆'.repeat(4-level);
   const albumKey='mogu-derby-cuts-v1';
   const album=$('album'),replay=$('replay'),box=$('cutin');
@@ -522,7 +522,7 @@ if(typeof document!=='undefined') (function(){
     replay.prepend(box);
     replay.showModal();
     displayCut(plan,data.theme,data.words);
-    if(plan.initial!==plan.level)timer=setTimeout(()=>paintSignal(box,plan,true),cutMs.beforeUpgrade);
+    if(plan.initial!==plan.level)timer=setTimeout(()=>paintSignal(box,plan,true),cutMs);
   }
   replay.onclick=()=>replay.close();
   replay.onclose=()=>{
@@ -830,7 +830,7 @@ if(typeof document!=='undefined') (function(){
     arrival.showModal();
     if(!preview)collect(guest.file+'-entry',{i:entrant.i});
     if(unlocked)play('shakin3',1.14,.64);
-    const timer=setTimeout(()=>arrival.close(),cutMs.arrival);
+    const timer=setTimeout(()=>arrival.close(),cutMs);
     arrival.onclose=()=>clearTimeout(timer);
     arrival.onclick=()=>arrival.close();
   }
@@ -958,7 +958,6 @@ if(typeof document!=='undefined') (function(){
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const signal=signalPlan(order,picks.find(guestFor)||pick);
     const overlay=$('cutin');
-    const holdMs=signal.level===4?cutMs.rainbow:cutMs.standard;
     let finalAt=null,shown=false,heldAt=null;
     overlay.hidden=true;
     let countShown=0;
@@ -978,12 +977,12 @@ if(typeof document!=='undefined') (function(){
       if(heldAt!==null){
         const held=now-heldAt;
         if(finalAt===null){
-          if(held<cutMs.beforeUpgrade)return requestAnimationFrame(frame);
+          if(held<cutMs)return requestAnimationFrame(frame);
           finalAt=now;
           paintSignal(overlay,signal,true);
           recordCut(signal,overlay.dataset.theme,signals[signal.initial][3],true);
         }
-        if(now-finalAt<holdMs)return requestAnimationFrame(frame);
+        if(now-finalAt<cutMs)return requestAnimationFrame(frame);
         start+=held;
         started+=held;
         heldAt=null;
