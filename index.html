@@ -849,7 +849,7 @@
         <li><a href="#letter">letter<span class="ja">とくめいのおてがみ</span></a></li>
         <li><a href="#omikuji">omikuji<span class="ja">もぐみくじ</span></a></li>
         <li><a href="#stamp">stamp<span class="ja">てんしすたんぷ</span></a></li>
-        <li><a href="game.html">game<span class="ja">もぐキャッチ</span></a></li>
+        <li><a href="games.html">game<span class="ja">ゲーム選択</span></a></li>
         <li><a href="#about">about<span class="ja">はいしんのこと</span></a></li>
         <li><a href="#link">link<span class="ja">りんく</span></a></li>
         <li><a href="https://hoshikuzmgmg.base.shop/" target="_blank" rel="noopener" id="menu-shop">shop<span class="ja">ぐっずしょっぷ ↗</span></a></li>
@@ -956,7 +956,7 @@
     <a href="#letter" data-open="msg"><span class="icn"><svg viewBox="0 0 24 24" style="color:var(--blue)"><use href="#i-letter"/></svg></span><span>letter.txt</span></a>
     <a href="#omikuji"><span class="icn"><svg viewBox="0 0 40 40"><use href="#egg"/></svg></span><span>omikuji.exe</span></a>
     <a href="#stamp"><span class="icn"><svg viewBox="0 0 64 60" style="width:60px"><use href="#atanu"/></svg></span><span>stamp.dat</span></a>
-    <a href="game.html"><span class="icn"><img src="img/tanu-maru.webp" alt="" width="44" height="44" loading="lazy"></span><span>game.exe</span></a>
+    <a href="games.html" aria-label="ゲーム選択"><span class="icn"><svg viewBox="0 0 24 24" width="36" height="36" style="color:var(--blue,#4E7FCF)" aria-hidden="true"><g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5.5h10c2.4 0 3.6 1.7 4.1 4.4l1.1 6.1c.5 3-2.2 4.1-4.1 2.1l-2.6-2.8h-7l-2.6 2.8c-1.9 2-4.6.9-4.1-2.1l1.1-6.1C3.4 7.2 4.6 5.5 7 5.5Z"/><path d="M5.5 10.5h4m-2-2v4M15 11.5h.2m2.3-2.3h.2"/></g></svg></span><span>game.exe</span></a>
     <a href="https://www.amazon.jp/hz/wishlist/ls/22LWDGI431OWW?ref_=wl_share" target="_blank" rel="noopener"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5"/><rect x="2.5" y="6" width="19" height="3.5"/><path d="M12 6v14.5"/><path d="M12 6C10 6 7.5 5.2 7.5 3.6S10 2.2 12 6c2-3.8 4.5-2.4 4.5-.8S14 6 12 6z"/></svg></span><span>wishlist.lnk</span></a>
     <a href="https://hoshikuzmgmg.base.shop/" target="_blank" rel="noopener" id="desk-shop"><span class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1.1 11.5H6.1z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></span><span>shop.lnk</span></a>
   </nav>
@@ -1556,8 +1556,8 @@ window.TANU=["omekashi", "nirami", "hasamari", "puri", "almond", "pa", "hyoro", 
     btn.addEventListener('click',function(){ set(btn.getAttribute('aria-expanded')!=='true'); });
     menu.addEventListener('click',function(e){ if(e.target.closest('a')||e.target===menu||e.target.classList.contains('menu__in')) set(false); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
-    // game.html から戻ってきたとき、押したところ（メニュー／アイコン）に戻す
-    document.querySelectorAll('a[href="game.html"]').forEach(function(l){ l.addEventListener('click',function(){
+    // games.html から戻ってきたとき、押したところ（メニュー／アイコン）に戻す
+    document.querySelectorAll('a[href="games.html"]').forEach(function(l){ l.addEventListener('click',function(){
       try{ sessionStorage.setItem('mogu_game_back', l.closest('#menu')?'menu':('y:'+Math.round(scrollY))); }catch(_){}
     }); });
     function restore(){
