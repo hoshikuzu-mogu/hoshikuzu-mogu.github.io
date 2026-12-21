@@ -457,6 +457,8 @@ if(typeof document!=='undefined') (function(){
   document.addEventListener('visibilitychange',syncMusic);
   window.addEventListener('pagehide',()=>{epoch++;stopTrack(0)});
   window.addEventListener('pageshow',syncMusic);
+  // Give both the opening and promoted lines their own reading time.
+  const cutMs={arrival:4000,beforeUpgrade:4000,standard:4500,rainbow:5500};
   const starsFor=level=>'★'.repeat(level+1)+'☆'.repeat(4-level);
   const albumKey='mogu-derby-cuts-v1';
   const album=$('album'),replay=$('replay'),box=$('cutin');
@@ -513,7 +515,7 @@ if(typeof document!=='undefined') (function(){
     replay.prepend(box);
     replay.showModal();
     displayCut(plan,data.theme,data.words);
-    if(plan.initial!==plan.level)timer=setTimeout(()=>paintSignal(box,plan,true),940);
+    if(plan.initial!==plan.level)timer=setTimeout(()=>paintSignal(box,plan,true),cutMs.beforeUpgrade);
   }
   replay.onclick=()=>replay.close();
   replay.onclose=()=>{
@@ -821,7 +823,7 @@ if(typeof document!=='undefined') (function(){
     arrival.showModal();
     if(!preview)collect(guest.file+'-entry',{i:entrant.i});
     if(unlocked)play('shakin3',1.14,.64);
-    const timer=setTimeout(()=>arrival.close(),2200);
+    const timer=setTimeout(()=>arrival.close(),cutMs.arrival);
     arrival.onclose=()=>clearTimeout(timer);
     arrival.onclick=()=>arrival.close();
   }
@@ -949,8 +951,8 @@ if(typeof document!=='undefined') (function(){
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const signal=signalPlan(order,picks.find(guestFor)||pick);
     const overlay=$('cutin');
-    const holdMs=signal.level===4 ? 3200+(signal.initial===4?0:940) : 2370;
-    let upgraded=false,shown=false,heldAt=null;
+    const holdMs=signal.level===4?cutMs.rainbow:cutMs.standard;
+    let finalAt=null,shown=false,heldAt=null;
     overlay.hidden=true;
     let countShown=0;
     function frame(now){
@@ -968,12 +970,13 @@ if(typeof document!=='undefined') (function(){
       // Run only the cut-in timeline while the race clock is held.
       if(heldAt!==null){
         const held=now-heldAt;
-        if(!upgraded&&signal.initial!==signal.level&&held>=940&&held<holdMs){
-          upgraded=true;
+        if(finalAt===null){
+          if(held<cutMs.beforeUpgrade)return requestAnimationFrame(frame);
+          finalAt=now;
           paintSignal(overlay,signal,true);
           recordCut(signal,overlay.dataset.theme,signals[signal.initial][3],true);
         }
-        if(held<holdMs)return requestAnimationFrame(frame);
+        if(now-finalAt<holdMs)return requestAnimationFrame(frame);
         start+=held;
         started+=held;
         heldAt=null;
@@ -1061,6 +1064,7 @@ if(typeof document!=='undefined') (function(){
       if(!shown&&t>=12.85&&t<15.22){
         shown=true;
         heldAt=now;
+        if(signal.initial===signal.level)finalAt=now;
         track.classList.add('frozen');
         cheer.disabled=true;
         musicHeld=true;
