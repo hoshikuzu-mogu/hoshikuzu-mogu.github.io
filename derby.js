@@ -505,6 +505,12 @@ if(typeof document!=='undefined') (function(){
     selectShelf(0);
     album.showModal();
   };
+  function syncCutRatio(){
+    const width=window.innerWidth;
+    album.style.setProperty('--cut-ratio',Math.min(width,476)/Math.min(224,Math.max(158,width*.48)));
+  }
+  syncCutRatio();
+  window.addEventListener('resize',syncCutRatio);
   const tabs=album.querySelectorAll('nav button');
   tabs.forEach((tab,i)=>tab.onclick=()=>selectShelf(i));
   function selectShelf(page){
@@ -531,30 +537,16 @@ if(typeof document!=='undefined') (function(){
           if(button.dataset.slot==='rainbow')button.className='featured';
         }
         if(data){
-          const art=document.createElement('img');
-          art.src=star.image;
-          art.alt='';
-          const [tone,label,,line]=signals[data.level]||['entry','参戦'];
+          const [tone,label]=signals[data.level]||['entry','参戦'];
           button.dataset.tone=tone;
-          button.dataset.star=star.file||'mogu';
-          const title=document.createElement('span');
-          const legend={mogu:'この瞬間、|君が伝説だ。',okusuri:'君の声が、|いちばん効く。',ichinose:'もどきでも、|速さは本物。',shiitaurus:"I'm|DEATH!!"};
-          const words=tone==='rainbow'?legend[button.dataset.star]:tone==='entry'?star.name+'|参戦！':cards[id].words||line;
-          for(const phrase of words.split('|')){
-            const part=document.createElement('b');
-            part.textContent=phrase;
-            part.style.fontSize=Math.min(title.childElementCount?12:9,59/phrase.length)+'cqw';
-            title.append(part);
-          }
-          const tag=document.createElement('small');
-          tag.textContent=(data.level>data.initial?'昇格 · ':'')+label;
-          button.append(art,title,tag);
-          button.setAttribute('aria-label',star.name+' '+label+(tone==='entry'?'':' 期待度 '+(data.level+1)+'/5')+' '+words.replace('|','')+'を再生');
-          if(tone!=='entry'){
-            const rating=document.createElement('em');
-            rating.textContent='期待度 '+starsFor(data.level);
-            button.append(rating);
-          }
+          const still=renderStill(star,data,tone);
+          still.setAttribute('aria-hidden','true');
+          const caption=document.createElement('footer');
+          caption.textContent=button.dataset.number+'　'+(data.level>data.initial?'昇格！ ':'')+label+'　▶ 再生';
+          button.append(still,caption);
+          const words=tone==='rainbow'?still.querySelector('.type').textContent:
+            tone==='entry'?'参戦':(data.initial===data.level?data.words:signals[data.level][3]).replace('|','');
+          button.setAttribute('aria-label',star.name+' '+label+' '+words+'を再生');
           button.onclick=()=>watch(id);
         }else{
           button.textContent='？';
@@ -578,11 +570,30 @@ if(typeof document!=='undefined') (function(){
     displayCut(plan,theme,words);
     recordCut(plan,theme,words,false);
   }
+  // Share the live renderer, but keep gallery frames silent and independent of the race clock.
+  const emptyCut=box.cloneNode(true);
+  emptyCut.removeAttribute('id');
+  function renderStill(star,data,tone){
+    if(tone==='entry'){
+      const still=document.createElement('section');
+      still.className='entryStill';
+      still.append(...Array.from(arrival.children,child=>child.cloneNode(true)));
+      fillArrival(still,star,data.i);
+      return still;
+    }
+    const still=emptyCut.cloneNode(true);
+    still.className='cutStill';
+    const plan={...data,subject:{i:data.i},guest:star===host?null:star};
+    drawCut(still,plan,data.theme,data.words,true);
+    return still;
+  }
   function displayCut(plan,theme,words){
-    const {guest,subject}=plan;
     play('shakin3',1,.66);
-    const performer=guest||host;
-    const box=$('cutin'),img=box.querySelector(':scope > img');
+    drawCut(box,plan,theme,words,false);
+  }
+  function drawCut(box,plan,theme,words,preview){
+    const guest=plan.guest,performer=guest||host;
+    const img=box.querySelector(':scope > img');
     box.querySelector('.stage')?.remove();
     box.classList.remove('legend');
     box.classList.toggle('rare',!!guest);
@@ -592,7 +603,7 @@ if(typeof document!=='undefined') (function(){
     box.dataset.theme=theme;
     box.querySelector('b').textContent=performer.name;
     setQuote(box,words);
-    paintSignal(box,plan,false);
+    paintSignal(box,plan,preview&&plan.initial!==plan.level,preview);
     box.hidden=false;
   }
   function showLegend(box,{guest,subject},upgrade){
@@ -662,19 +673,18 @@ if(typeof document!=='undefined') (function(){
     }
     quote.replaceChildren(first,last);
   }
-  function paintSignal(box,plan,upgrade){
+  function paintSignal(box,plan,upgrade,preview=false){
     const level=upgrade?plan.level:plan.initial;
     const [tone,label,,line]=signals[level];
     box.dataset.tone=tone;
     box.classList.toggle('promoted',upgrade);
     box.querySelector('small').textContent=(upgrade?'昇格！ ':'')+label+' ｜ '+(plan.subject.i+1)+'番 '+'期待度 '+starsFor(level);
     if(tone==='rainbow'){
-      if(upgrade)play('decision49',1.18,.34);
       showLegend(box,plan,upgrade);
     }else if(upgrade){
       setQuote(box,line);
-      play('decision49',1.18,.34);
     }
+    if(upgrade&&!preview)play('decision49',1.18,.34);
   }
   let picks=[],rate=0,viewed;
   const selection=()=>picks.map(a=>a.i+1).join(tickets[kind][2]?' → ':'・');
@@ -775,12 +785,15 @@ if(typeof document!=='undefined') (function(){
   });
   $('clear').onclick=()=>{picks=[];pick=null;update()};
   const arrival=$('arrival');
+  function fillArrival(target,guest,i){
+    target.dataset.star=guest.file;
+    target.querySelector('img').src=guest.image;
+    target.querySelector('small').textContent='★ ライバーゲスト　'+(i+1)+'番';
+    target.querySelector('b').textContent=guest.name;
+  }
   function introduceGuest(entrant,preview=false){
     const guest=guestFor(entrant);
-    arrival.dataset.star=guest.file;
-    arrival.querySelector('img').src=guest.image;
-    arrival.querySelector('small').textContent='★ ライバーゲスト　'+(entrant.i+1)+'番';
-    arrival.querySelector('b').textContent=guest.name;
+    fillArrival(arrival,guest,entrant.i);
     arrival.setAttribute('aria-label',guest.name+'参戦！');
     arrival.showModal();
     if(!preview)collect(guest.file+'-entry',{i:entrant.i});
